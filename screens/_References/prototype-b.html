@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Other epics screens (E4 to E7 mockup)</title>
+<style>
+:root{
+  --bg:#f4f5f7; --surface:#fff; --line:#dcdfe4; --line2:#eceef1; --text:#1f2328; --muted:#606873;
+  --accent:#2c6ee5; --accent-bg:#e8f0fd; --navy:#14233b;
+  --ok:#1b7f4a; --ok-bg:#e3f4e8; --warn:#a15c00; --warn-bg:#fff3dc; --bad:#b3261e; --bad-bg:#fbe4e4; --info:#3b5b8a; --info-bg:#e4eef8;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;color:var(--text);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+.mock{background:var(--navy);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.mock b{font-size:13px;letter-spacing:.2px}
+.mock .tabs{display:flex;flex-wrap:wrap;gap:4px}
+.mock .tabs button{background:#243a5c;border:0;color:#cfe0ff;border-radius:6px;padding:5px 9px;font-size:12px;cursor:pointer}
+.mock .tabs button.on{background:#fff;color:var(--navy);font-weight:600}
+.mock label{font-size:12px;color:#cfe0ff;display:flex;gap:6px;align-items:center}
+.mock select{background:#243a5c;border:0;color:#fff;border-radius:6px;padding:4px 6px;font-size:12px}
+.app{max-width:1240px;margin:16px auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.top{display:flex;align-items:center;gap:22px;padding:10px 18px;border-bottom:1px solid var(--line);background:#fff}
+.logo{font-weight:700;color:#d31f1f;letter-spacing:.3px}
+.top nav{display:flex;gap:16px;flex:1}
+.top nav span{color:var(--muted);padding:6px 2px;cursor:default}
+.top nav span.on{color:var(--text);font-weight:600;border-bottom:2px solid var(--accent)}
+.who{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.av{width:28px;height:28px;border-radius:50%;background:var(--accent-bg);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:12px}
+.main{padding:20px 24px 28px;min-height:520px;background:#fff}
+.crumbs{font-size:12px;color:var(--muted);margin-bottom:6px}
+.crumbs a{color:var(--accent);cursor:pointer;text-decoration:none}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:16px;margin:18px 0 8px}
+h3{font-size:12px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.sub{color:var(--muted);margin:0 0 16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:18px;padding:6px 14px;cursor:pointer;font-weight:600;font-size:13px}
+.btn:hover{background:#f1f3f6}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#1f5dc8}
+.btn.danger{color:var(--bad);border-color:#e7b4b0}
+.btn.sm{padding:3px 10px;font-size:12px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+input[type=text],select,textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+.field{margin-bottom:12px}
+.field label.l{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+.hint{font-size:12px;color:var(--muted);margin-top:3px}
+.chip{display:inline-flex;gap:6px;align-items:center;background:#eef1f5;border-radius:12px;padding:2px 9px;font-size:12px;margin:2px 4px 2px 0}
+.chip.dash{background:#fff;border:1px dashed #b5bcc6;color:var(--muted)}
+.chip .x{cursor:pointer;color:var(--muted)}
+.badge{display:inline-block;border-radius:4px;padding:1px 7px;font-size:11px;font-weight:600}
+.b-ok{background:var(--ok-bg);color:var(--ok)} .b-warn{background:var(--warn-bg);color:var(--warn)} .b-bad{background:var(--bad-bg);color:var(--bad)} .b-info{background:var(--info-bg);color:var(--info)} .b-n{background:#eceef1;color:#4a525c}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+.card.click{cursor:pointer} .card.click:hover{border-color:var(--accent);box-shadow:0 1px 6px rgba(44,110,229,.15)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.table{width:100%;border-collapse:collapse}
+.table th{text-align:left;font-size:12px;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+.table td{padding:10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.table tr.click:hover{background:#f7f9fc;cursor:pointer}
+.tabsx{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:14px 0}
+.tabsx button{border:0;background:none;padding:8px 14px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;font-weight:600}
+.tabsx button.on{color:var(--text);border-bottom-color:var(--accent)}
+.banner{border-radius:8px;padding:10px 12px;margin:10px 0;display:flex;gap:10px;align-items:flex-start}
+.banner.bad{background:var(--bad-bg);color:#6e1712} .banner.warn{background:var(--warn-bg);color:#5c3600} .banner.info{background:var(--info-bg);color:#22405f} .banner.ok{background:var(--ok-bg);color:#0f4d2c}
+.skel{background:linear-gradient(90deg,#eceef1,#f6f7f9,#eceef1);border-radius:8px;height:110px}
+.empty{text-align:center;padding:40px 10px;color:var(--muted)}
+.empty .big{font-size:34px}
+.tree div{padding:4px 8px;border-radius:5px;cursor:pointer;font-family:Consolas,Menlo,monospace;font-size:12px}
+.tree div:hover{background:#f1f3f6} .tree div.on{background:var(--accent-bg);color:var(--accent)}
+pre{background:#101722;color:#d6e2f5;border-radius:8px;padding:12px;overflow:auto;font-size:12px;margin:0;line-height:1.5;white-space:pre-wrap}
+.md h4{margin:10px 0 4px;font-size:15px} .md p,.md li{line-height:1.5}
+.steps{display:flex;gap:6px;margin:6px 0 18px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:16px;background:#eef1f5;color:var(--muted);cursor:pointer;font-weight:600;font-size:12px}
+.step .n{width:18px;height:18px;border-radius:50%;background:#cfd5dd;color:#fff;display:grid;place-items:center;font-size:11px}
+.step.on{background:var(--accent-bg);color:var(--accent)} .step.on .n{background:var(--accent)}
+.step.done .n{background:var(--ok)}
+.drop{border:2px dashed #b5c5e6;border-radius:12px;background:#f7f9fe;padding:44px 20px;text-align:center;cursor:pointer}
+.drop:hover{background:#eef3fd}
+.bar{height:8px;background:#eceef1;border-radius:4px;overflow:hidden} .bar i{display:block;height:100%;background:var(--accent)}
+.split{display:grid;grid-template-columns:270px 1fr;gap:18px}
+.snav{border:1px solid var(--line);border-radius:10px;overflow:hidden;align-self:start}
+.snav div{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line2);cursor:pointer;font-size:13px}
+.snav div:last-child{border-bottom:0} .snav div:hover{background:#f7f9fc} .snav div.on{background:var(--accent-bg);font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.d-ok{background:#2d9d5c}.d-warn{background:#e0952a}.d-block{background:#d64545}.d-nc{background:#c3c9d1}
+.snav small{margin-left:auto;color:var(--muted);font-size:10px;text-align:right;font-weight:400}
+.sec-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap}
+.finding{display:flex;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;align-items:flex-start}
+.finding .t{font-weight:600}
+.dev{border:1px dashed #b5bcc6;border-radius:10px;padding:12px;color:var(--muted);background:#fafbfc}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:6px 12px;font-size:13px}
+.kv div:nth-child(odd){color:var(--muted)}
+.api{margin-top:26px;border-top:2px dashed var(--line);padding-top:12px}
+.api .a{display:flex;gap:10px;align-items:center;padding:3px 0;font-size:12px;flex-wrap:wrap}
+.api code{background:#eef1f5;border-radius:4px;padding:1px 6px;font-size:11px}
+.dlg{position:fixed;inset:0;background:rgba(20,35,59,.45);display:grid;place-items:center;z-index:9}
+.dlg .box{background:#fff;border-radius:12px;padding:20px;max-width:420px}
+.pill{font-size:11px;color:var(--muted)}
+.sw{display:flex;gap:8px;align-items:center}
+.sw .t{width:34px;height:20px;border-radius:10px;background:#c3c9d1;position:relative;cursor:pointer}
+.sw .t::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+.sw .t.on{background:var(--accent)} .sw .t.on::after{left:16px}
+@media (max-width:820px){.split{grid-template-columns:1fr}.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* ---------- sample data (fictional) ---------- */
+const FILES=[
+ {p:'SKILL.md',t:'Markdown',sz:'3.1 KB',c:{arch:'ok',type:'ok',mal:'ok',sec:'ok',risk:'ok'}},
+ {p:'references/style-guide.md',t:'Markdown',sz:'8.4 KB',c:{arch:'ok',type:'ok',mal:'ok',sec:'ok',risk:'ok'}},
+ {p:'scripts/export.py',t:'Python script',sz:'2.2 KB',c:{arch:'ok',type:'ok',mal:'ok',sec:'ok',risk:'warn'},n:'Runs a shell command with subprocess. Scripts are allowed, but a reviewer will check them.',fix:'Remove the shell call, or explain in the instructions why it is needed.'},
+ {p:'scripts/fetch.sh',t:'Shell script',sz:'0.9 KB',c:{arch:'ok',type:'ok',mal:'ok',sec:'fail',risk:'ok'},n:'A value that looks like an access key is written in line 4. The value is not shown here.',fix:'Remove the key, rotate it, and read it from a connector or environment setting instead.'},
+ {p:'assets/template.docx',t:'Word document',sz:'14 KB',c:{arch:'ok',type:'ok',mal:'ok',sec:'ok',risk:'ok'}},
+ {p:'assets/notes.txt',t:'Executable (by content)',sz:'41 KB',c:{arch:'ok',type:'fail',mal:'nc',sec:'nc',risk:'nc'},q:true,n:'The file is named .txt, but its content is a Windows executable. Content type wins over the extension.',fix:'Remove the file. Executables cannot be part of a skill.'}
+];
+const CHECKS=[['arch','Archive safety'],['type','File type (by content)'],['mal','Malware'],['sec','Secrets'],['risk','Risky content']];
+const QUEUE=[
+ {id:'meeting-notes-summarizer',v:'1.3.0',team:'Consulting Delivery',lvl:'verified',sub:'2 days ago',due:'in 1 day',scan:'clean',dup:'DUP-03 warn (0.82)',who:'Dana Reviewer'},
+ {id:'release-notes-writer',v:'1.4.2',team:'Platform Engineering',lvl:'base',sub:'1 day ago',due:'in 2 days',scan:'warning',dup:'none',who:'Unassigned'},
+ {id:'sql-query-explainer',v:'1.0.4',team:'Data Engineering',lvl:'base',sub:'5 hours ago',due:'in 3 days',scan:'clean',dup:'DUP-02 block (0.93)',who:'Unassigned'},
+ {id:'invoice-data-extractor',v:'0.2.0',team:'Finance Systems',lvl:'verified',sub:'4 days ago',due:'overdue',scan:'clean',dup:'none',who:'Sam Reviewer'}
+];
+const MYSUB=[
+ {id:'meeting-notes-summarizer',v:'1.3.0',st:'Awaiting review',upd:'2 days ago'},
+ {id:'brand-voice-checker',v:'2.2.0',st:'Changes requested',upd:'1 day ago',fb:'Please add two trigger examples and state which brand guides the skill supports. The description also promises rewrites in French, but the instructions only cover English.'},
+ {id:'accessibility-audit',v:'0.9.4',st:'Approved',upd:'12 Nov 2026'},
+ {id:'legacy-report-builder',v:'0.1.0',st:'Rejected',upd:'3 Nov 2026',fb:'The skill sends customer records to an external service that is not on the approved connector list.'}
+];
+const GH=[
+ {url:'github.com/example-org/skills-library',path:'skills/',scope:'Workspace',last:'12 min ago',n:14,st:'synced'},
+ {url:'github.com/example-org/team-notes-skills',path:'/',scope:'Workspace',last:'3 days ago',n:3,st:'failed',err:'Rate limit reached. Next try in 22 minutes.'},
+ {url:'ghe.example.com/design/skills',path:'/',scope:'Global (admin)',last:'1 hour ago',n:31,st:'synced'}
+];
+const COLL=[
+ {id:'writing-and-comms',name:'Writing and communication',desc:'Skills that draft, summarize and polish text for internal and customer use.',tags:['writing','summaries','email'],vis:'tenant',skills:['meeting-notes-summarizer','brand-voice-checker','release-notes-writer']},
+ {id:'data-helpers',name:'Data helpers',desc:'Explain queries, clean tables and check numbers.',tags:['sql','data','quality'],vis:'tenant',skills:['sql-query-explainer','invoice-data-extractor']},
+ {id:'design-quality',name:'Design quality',desc:'Accessibility and brand checks for design deliverables.',tags:['a11y','brand'],vis:'workspace',skills:['accessibility-audit','brand-voice-checker']}
+];
+const ALLSK={'meeting-notes-summarizer':'Turns transcripts into summaries with decisions and action items.','brand-voice-checker':'Scores copy against a brand voice guide.','release-notes-writer':'Drafts release notes from merged pull requests.','sql-query-explainer':'Explains SQL queries and spots performance problems.','invoice-data-extractor':'Reads invoices and extracts line items.','accessibility-audit':'Checks pages against WCAG 2.1 AA.'};
+const NOTES=[
+ {id:1,t:'Your skill "brand-voice-checker" needs changes',d:'A reviewer left feedback on version 2.2.0.',w:'1 hour ago',k:'submission',r:false},
+ {id:2,t:'Access request approved',d:'You can now use "invoice-data-extractor".',w:'Yesterday',k:'access',r:false},
+ {id:3,t:'Scan finished with a warning',d:'"release-notes-writer" 1.4.2 has one risky-content warning.',w:'2 days ago',k:'scan',r:true},
+ {id:4,t:'New access request',d:'Priya Contributor asked for "invoice-data-extractor".',w:'2 days ago',k:'access',r:true}
+];
+const EXTRACT=[
+ {k:'name',l:'Name',v:'incident-postmortem-writer',src:'parsed',conf:null},
+ {k:'description',l:'Description',v:'Writes blameless postmortems from incident timelines.',src:'parsed',conf:null},
+ {k:'license',l:'License',v:'',src:'missing',conf:null,need:true},
+ {k:'tags',l:'Tags',v:'postmortem, incident, ops, Post-Mortem, writing',src:'AI suggested',conf:0.86},
+ {k:'summary',l:'Short summary for the library',v:'Drafts postmortems that name causes and follow-ups without blaming people.',src:'AI suggested',conf:0.58}
+];
+
+/* ---------- state ---------- */
+const NAMES=[['E4','Scan results'],['E4','Security review'],['E5','Review queue'],['E5','Review decision'],['E5','My submissions'],['E5','Access requests'],['E5','Notifications'],['E6','GitHub sources'],['E7','Collections'],['E7','Collection detail'],['E7','Edit collection'],['E7','Add skills and metadata']];
+const S={screen:1,role:'admin',notes:true,scan:'failed',pct:40,selFile:'scripts/fetch.sh',
+ qsel:QUEUE[0],decision:'',comment:'',decided:'',thread:[{w:'Sam Reviewer',t:'Checked the scripts. One shell call, explained in the instructions.',d:'Yesterday'}],
+ sub:null,reqDlg:false,reqSent:false,atab:'mine',reqs:[{who:'Priya Contributor',skill:'invoice-data-extractor',why:'Needed for the quarterly close.',st:'pending'},{who:'Lee Analyst',skill:'invoice-data-extractor',why:'Cross-checking vendor invoices.',st:'pending'}],
+ notes_:NOTES.map(n=>Object.assign({},n)),
+ gh:GH.map(g=>Object.assign({},g)),ghUrl:'',ghErr:'',ghOk:'',
+ coll:COLL.map(c=>Object.assign({},c,{skills:c.skills.slice()})),cur:null,cq:'',cdel:null,edit:null,
+ ext:EXTRACT.map(e=>Object.assign({},e,{ok:e.src==='parsed'})),extMode:'form',extStep:1,extSaved:false,
+ lvl:'idle'};
+const ROLES={author:'Author',reviewer:'Reviewer',security:'Security reviewer',admin:'Admin'};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function isRev(){return S.role==='reviewer'||S.role==='security'||S.role==='admin';}
+function isAdmin(){return S.role==='admin';}
+function forbidden(why){return '<div class="empty"><div class="big">&#128274;</div><h2>You do not have access</h2><p>'+why+' The API answers 403, and the UI shows this page instead of an error.</p></div>';}
+function api(items){
+  if(!S.notes)return '';
+  const c={Ready:'b-ok',Partial:'b-warn','To develop':'b-bad',Confirm:'b-info',Design:'b-info'};
+  return '<div class="api"><h3>Backend APIs behind this screen</h3>'+items.map(i=>'<div class="a"><span class="badge '+c[i[1]]+'" style="min-width:78px;text-align:center">'+i[1]+'</span><b>'+i[0]+'</b><code>'+i[2]+'</code></div>').join('')+'<div class="pill" style="margin-top:6px">Design = described in the engineering guide, not confirmed built. Confirm = needs an answer from the backend team.</div></div>';
+}
+function crumbs(a){return '<div class="crumbs">'+a.join(' &rsaquo; ')+'</div>';}
+function mark(v){return {ok:'<span class="badge b-ok">pass</span>',warn:'<span class="badge b-warn">warning</span>',fail:'<span class="badge b-bad">fail</span>',nc:'<span class="badge b-n">not run</span>',pend:'<span class="badge b-info">scanning</span>'}[v];}
+function go(n,x){S.screen=n;if(x)Object.assign(S,x);window.scrollTo(0,0);render();}
+function render(){
+  const fns=[s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12];
+  const unread=S.notes_.filter(n=>!n.r).length;
+  document.getElementById('root').innerHTML=
+   '<div class="mock"><b>Other epics mockup (E4, E5, E6, E7, sample data)</b><div class="tabs">'+NAMES.map((n,i)=>'<button class="'+(S.screen===i+1?'on':'')+'" onclick="go('+(i+1)+')">'+(i+1)+' '+n[1]+' <small style="opacity:.7">'+n[0]+'</small></button>').join('')+'</div>'
+   +'<label><input type="checkbox" '+(S.notes?'checked':'')+' onchange="S.notes=this.checked;render()"> API notes</label>'
+   +'<label>View as <select onchange="S.role=this.value;render()">'+Object.keys(ROLES).map(k=>'<option value="'+k+'" '+(S.role===k?'selected':'')+'>'+ROLES[k]+'</option>').join('')+'</select></label></div>'
+   +'<div class="app"><div class="top"><span class="logo">ADAPT</span><nav><span>Playground</span><span>Library</span><span>Connections</span><span class="on">Marketplace</span><span>Manage</span></nav><div class="who"><span style="cursor:pointer" onclick="go(7)">&#128276; '+(unread?'<span class="badge b-bad">'+unread+'</span>':'')+'</span><span>tenant: internal</span><div class="av">AA</div></div></div><div class="main">'+fns[S.screen-1]()+'</div></div>'
+   +(S.reqDlg?reqDialog():'')+(S.cdel?delDialog():'');
+}
+
+/* ---------- 1 scan results (E4) ---------- */
+function setScan(v){S.scan=v;if(v==='pending'){S.pct=10;tick();}else render();}
+function tick(){render();if(S.scan!=='pending')return;S.pct+=30;if(S.pct>=100){S.scan='failed';S.pct=100;setTimeout(render,400);}else setTimeout(tick,500);}
+function fileState(f,c){
+  if(S.scan==='pending')return mark('pend');
+  if(S.scan==='passed')return f.c[c]==='fail'?mark('ok'):mark(f.c[c]==='nc'?'ok':(f.c[c]==='warn'?'warn':f.c[c]));
+  return mark(f.c[c]);
+}
+function s1(){
+  const sel=FILES.find(f=>f.p===S.selFile)||FILES[0];
+  let ban;
+  if(S.scan==='pending')ban='<div class="banner info"><div style="flex:1"><b>Scanning your package.</b> 6 files. This page updates by itself.<div class="bar" style="margin-top:8px"><i style="width:'+S.pct+'%"></i></div></div></div>';
+  else if(S.scan==='passed')ban='<div class="banner ok"><div><b>All checks passed.</b> One warning remains for the reviewer to read. You can continue to preview and submit.</div></div>';
+  else if(S.scan==='quarantined')ban='<div class="banner warn"><div><b>1 file is quarantined.</b> It was removed from review and kept for the security team. The rest of the package is unaffected, but you cannot submit until the quarantined file is removed.</div></div>';
+  else ban='<div class="banner bad"><div><b>2 files failed.</b> A failed file cannot reach review or publication. Fix the files below, upload them again, and run the scan.</div></div>';
+  const rows=FILES.map(f=>{
+    const q=S.scan==='quarantined'&&f.q; const passed=S.scan==='passed';
+    return '<tr class="click" onclick="S.selFile=\''+f.p+'\';render()" '+(S.selFile===f.p?'style="background:#f0f5ff"':'')+'><td><b>'+f.p+'</b><div class="pill">'+f.t+' &middot; '+f.sz+'</div></td>'+CHECKS.map(c=>'<td>'+(passed&&f.c[c[0]]==='fail'?mark('ok'):(passed&&f.c[c[0]]==='nc'?mark('ok'):fileState(f,c[0])))+'</td>').join('')+'<td>'+(q?'<span class="badge b-warn">quarantined</span>':'')+'</td></tr>';
+  }).join('');
+  const issue=(S.scan==='passed')?null:sel.n;
+  return crumbs(['Marketplace','Skills','Draft','Scan results'])+'<div class="spread"><div><h1>Scan results</h1><p class="sub">Every file is checked before the skill can go to review. Results are listed per file.</p></div><div class="row"><button class="btn" onclick="setScan(\'pending\')">Run scan again</button><button class="btn primary" '+(S.scan==='passed'?'':'disabled')+' onclick="go(5)">Continue to submit</button></div></div>'
+   +'<div class="row pill" style="margin-bottom:8px">Demo state: '+['pending','failed','quarantined','passed'].map(x=>'<button class="btn sm '+(S.scan===x?'primary':'')+'" onclick="setScan(\''+x+'\')">'+x+'</button>').join('')+'</div>'+ban
+   +'<div class="split" style="grid-template-columns:1fr 320px"><div><table class="table"><tr><th>File</th>'+CHECKS.map(c=>'<th>'+c[1]+'</th>').join('')+'<th></th></tr>'+rows+'</table></div>'
+   +'<div class="card"><h3>'+esc(sel.p)+'</h3>'+(issue?'<p style="margin:6px 0"><b>What we found</b><br>'+issue+'</p><p style="margin:6px 0"><b>How to fix</b><br>'+sel.fix+'</p><div class="row"><button class="btn sm">Replace file</button><button class="btn sm danger">Remove file</button></div>':'<p style="color:var(--muted)">No problems found in this file.</p>')+'<div class="pill" style="margin-top:12px">Markdown is shown after one shared sanitizer, so scripts inside it never run.</div></div></div>'
+   +api([['Archive safety (zip-slip, links, zip bombs)','Ready','400 ADAPT-MKT-1001 at upload (archive.py)'],['File type by content','To develop','scan result per file'],['Malware and secret scanning','To develop','not in the contract; SEC rules are deferred in the guide'],['Risky content flags','Design','findings from the preflight tiers'],['Scan status, polling or push','Design','GET /drafts/{id}/status, /drafts/{id}/events (SSE)'],['Quarantine state and per-file results','To develop','needs a field on the draft file or finding']]);
+}
+
+/* ---------- 2 security review (E4) ---------- */
+function s2(){
+  if(!isRev())return crumbs(['Marketplace','Security review'])+forbidden('Security review is for reviewers, security reviewers and admins.');
+  const sec=S.role==='security'||isAdmin();
+  return crumbs(['Marketplace','Review','Security review'])+'<div class="spread"><div><h1>Security review</h1><p class="sub">release-notes-writer 1.4.2 &middot; Platform Engineering &middot; scan finished 2 days ago</p></div><div class="row"><button class="btn" '+(sec?'':'disabled')+' onclick="alert(\'Demo: re-scan requested\')">Request re-scan</button><button class="btn" '+(sec?'':'disabled')+'>Send back for re-review</button><button class="btn danger" '+(sec?'':'disabled')+' onclick="alert(\'Demo: a reason is required, then the version is suspended\')">Suspend version</button></div></div>'
+   +(sec?'':'<div class="banner info"><div>Suspend and re-review actions need the security reviewer role. Switch the role at the top to see them.</div></div>')
+   +'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:12px"><div class="card"><h3>Malware</h3><b>Clean</b><div class="pill">scanner v2026.11.20</div></div><div class="card"><h3>Secrets</h3><b>None found</b><div class="pill">12 patterns checked</div></div><div class="card"><h3>Risky content</h3><b style="color:var(--warn)">1 warning</b><div class="pill">scripts/export.py</div></div><div class="card"><h3>Prompt injection</h3><b>No patterns</b><div class="pill">instructions and references</div></div></div>'
+   +'<h2>Findings</h2><div class="finding"><span class="badge b-warn">Warning</span><div style="flex:1"><div class="t">Script runs a shell command</div><div class="pill">scripts/export.py line 18 &middot; rule: executable content</div><div style="margin-top:4px">The script calls the shell with a value from the input. Check that the input cannot add commands.</div></div><button class="btn sm">Open file</button></div>'
+   +'<h2>Audit trail</h2><table class="table"><tr><th>When</th><th>Event</th><th>Detail</th><th>By</th></tr><tr><td>2 days ago</td><td>scan.completed</td><td>1 warning, 0 failures</td><td>system</td></tr><tr><td>2 days ago</td><td>scan.started</td><td>6 files</td><td>system</td></tr><tr><td>2 days ago</td><td>submission.created</td><td>version 1.4.2</td><td>Alex Author</td></tr></table>'
+   +'<div class="banner warn"><div>A critical finding suspends the version automatically and notifies the author and the security team.</div></div>'
+   +api([['Findings and evaluation results','Ready','GET /evaluations/{id}, /findings'],['Suspend','Design','POST /entries/{id}/versions/{v}/suspend (security_team, admin)'],['Send back for re-review','Design','POST .../re-review (security_reviewer)'],['Request re-scan','Design','POST .../evaluations (re_evaluation)'],['Audit events for scans and quarantine','To develop','scan.* audit actions to confirm'],['Transitions history','Ready','GET .../transitions']]);
+}
+
+/* ---------- 3 review queue (E5) ---------- */
+function s3(){
+  if(!isRev())return crumbs(['Marketplace','Review'])+forbidden('The review queue is for reviewers and admins.');
+  return crumbs(['Marketplace','Review','Queue'])+'<div class="spread"><div><h1>Review queue</h1><p class="sub">Versions waiting for a decision. Oldest and overdue items come first.</p></div></div>'
+   +'<div class="row" style="margin-bottom:10px"><select style="width:auto"><option>Status: awaiting review</option><option>Changes requested</option><option>All</option></select><select style="width:auto"><option>Level: any</option><option>base</option><option>verified</option></select><select style="width:auto"><option>Assigned: anyone</option><option>Me</option><option>Unassigned</option></select><span class="pill">4 items</span></div>'
+   +'<table class="table"><tr><th>Skill</th><th>Team</th><th>Level</th><th>Scan</th><th>Similar skills</th><th>Due</th><th>Assigned</th></tr>'+QUEUE.map(q=>'<tr class="click" onclick="S.qsel=QUEUE.find(x=>x.id===\''+q.id+'\');S.decided=\'\';S.decision=\'\';S.comment=\'\';go(4)"><td><b>'+q.id+'</b><div class="pill">v'+q.v+' &middot; submitted '+q.sub+'</div></td><td>'+q.team+'</td><td><span class="badge b-info">'+q.lvl+'</span></td><td>'+(q.scan==='clean'?'<span class="badge b-ok">clean</span>':'<span class="badge b-warn">warning</span>')+'</td><td>'+(q.dup==='none'?'<span class="pill">none</span>':'<span class="badge '+(q.dup.includes('block')?'b-bad':'b-warn')+'">'+q.dup+'</span>')+'</td><td>'+(q.due==='overdue'?'<span class="badge b-bad">overdue</span>':q.due)+'</td><td>'+q.who+'</td></tr>').join('')+'</table>'
+   +api([['listReviews','Design','GET /reviews'],['Assign reviewer','Design','POST .../review-assignments (admin)'],['Filters, scan result and similarity columns','Confirm','listing fields are not final in the guide']]);
+}
+
+/* ---------- 4 review decision (E5) ---------- */
+function decide(){
+  if(!S.decision||!S.comment.trim())return;
+  S.decided=S.decision;
+  S.thread.push({w:'You ('+ROLES[S.role]+')',t:S.comment,d:'Just now'});
+  render();
+}
+function s4(){
+  if(!isRev())return crumbs(['Marketplace','Review'])+forbidden('Decisions are for reviewers and admins.');
+  const q=S.qsel;const canDec=!S.decided;
+  const msg={approve:'Approved. The author is notified and the version moves on.',reject:'Rejected. The author sees your comment and can edit and resubmit.',changes:'Changes requested. The author sees your comment and can edit and resubmit.'}[S.decided];
+  return crumbs(['Marketplace','Review',q.id])+'<div class="spread"><div><h1>'+q.id+' <span class="badge b-info">v'+q.v+'</span></h1><p class="sub">'+q.team+' &middot; requested level '+q.lvl+' &middot; submitted '+q.sub+'</p></div><button class="btn" onclick="go(3)">Back to queue</button></div>'
+   +(S.decided?'<div class="banner '+(S.decided==='approve'?'ok':'warn')+'"><div><b>'+msg+'</b></div></div>':'')
+   +'<div class="split" style="grid-template-columns:1fr 340px"><div>'
+   +'<div class="card" style="margin-bottom:12px"><h3>Summary</h3><p style="margin:4px 0">Turns raw meeting transcripts into structured summaries with decisions and action items.</p><div class="kv" style="margin-top:8px"><div>License</div><div>Apache-2.0</div><div>Data handling</div><div>No personal data, no external services</div><div>Authorship</div><div>Assisted by AI</div><div>Connectors</div><div>none</div></div></div>'
+   +'<div class="card" style="margin-bottom:12px"><h3>Checks</h3><div class="row" style="gap:18px"><span>Scan '+(q.scan==='clean'?'<span class="badge b-ok">clean</span>':'<span class="badge b-warn">1 warning</span>')+'</span><span>Quality score <b>84</b></span><span>Dependencies <span class="badge b-ok">ok</span></span></div>'
+   +(q.dup==='none'?'<p class="pill">No similar skills found.</p>':'<div class="finding" style="margin-top:10px"><span class="badge '+(q.dup.includes('block')?'b-bad':'b-warn')+'">Similar</span><div style="flex:1"><div class="t">'+q.dup+'</div><div>Close to "meeting-summary-helper" by Content Studio. '+(q.dup.includes('block')?'The author must explain how this skill differs. You approve or reject that statement.':'The author may continue; read the overlap before you decide.')+'</div></div><button class="btn sm">Compare</button></div>')+'</div>'
+   +'<div class="card"><h3>Comments</h3>'+S.thread.map(t=>'<div style="padding:8px 0;border-bottom:1px solid var(--line2)"><b>'+esc(t.w)+'</b> <span class="pill">'+t.d+'</span><div>'+esc(t.t)+'</div></div>').join('')+'<div class="pill" style="margin-top:6px">Visible to the author and to reviewers.</div></div></div>'
+   +'<div class="card" style="align-self:start"><h3>Your decision</h3>'
+   +[['approve','Approve'],['changes','Request changes'],['reject','Reject']].map(o=>'<label class="row" style="margin:6px 0"><input type="radio" name="dec" '+(S.decision===o[0]?'checked':'')+' '+(canDec?'':'disabled')+' onchange="S.decision=\''+o[0]+'\';render()"> '+o[1]+'</label>').join('')
+   +'<div class="field" style="margin-top:8px"><label class="l">Comment (required)</label><textarea id="cm" '+(canDec?'':'disabled')+' oninput="S.comment=this.value;document.getElementById(\'dbtn\').disabled=!(S.decision&&S.comment.trim())">'+esc(S.comment)+'</textarea><div class="hint">The author sees this comment, whatever you decide.</div></div>'
+   +'<button class="btn primary" id="dbtn" '+((S.decision&&S.comment.trim()&&canDec)?'':'disabled')+' onclick="decide()">Submit decision</button>'
+   +'<div class="pill" style="margin-top:10px">Two reviewers are needed for the highest level (design to confirm).</div></div></div>'
+   +api([['getReview decision form','Design','POST .../review-decisions {decision, comment}'],['Decision applies the transition','Design','T3 to T5, T9 or T16 in one transaction'],['Conflict with another reviewer','Design','409 ADAPT-MKT-1005 (entry lock); the UI reloads the item'],['Comment thread','Confirm','not a separate endpoint in the guide; comments travel with decisions'],['Similarity side by side','To develop','compare view needs both versions']]);
+}
+
+/* ---------- 5 my submissions (E5) ---------- */
+function stB(s){const m={'Awaiting review':'b-info','Changes requested':'b-warn','Approved':'b-ok','Rejected':'b-bad'};return '<span class="badge '+m[s]+'">'+s+'</span>';}
+function s5(){
+  const sel=S.sub?MYSUB.find(x=>x.id===S.sub):null;
+  return crumbs(['Marketplace','Skills','My submissions'])+'<div class="spread"><div><h1>My submissions</h1><p class="sub">Where each of your skills is in review, with reviewer feedback.</p></div></div>'
+   +'<table class="table"><tr><th>Skill</th><th>Version</th><th>Status</th><th>Updated</th><th></th></tr>'+MYSUB.map(m=>'<tr class="click" onclick="S.sub=\''+m.id+'\';render()" '+(S.sub===m.id?'style="background:#f0f5ff"':'')+'><td><b>'+m.id+'</b></td><td>'+m.v+'</td><td>'+stB(m.st)+'</td><td>'+m.upd+'</td><td>'+(m.fb?'<button class="btn sm primary" onclick="event.stopPropagation()">Edit and resubmit</button>':'')+'</td></tr>').join('')+'</table>'
+   +(sel&&sel.fb?'<div class="banner '+(sel.st==='Rejected'?'bad':'warn')+'" style="margin-top:12px"><div><b>Reviewer feedback on '+sel.id+' '+sel.v+'</b><br>'+esc(sel.fb)+'</div></div>':(sel?'<div class="banner info" style="margin-top:12px"><div>No feedback on this version.</div></div>':'<div class="pill" style="margin-top:10px">Select a row to read feedback.</div>'))
+   +'<h2>Who can see a new skill</h2><div class="card" style="max-width:520px"><div class="field"><label class="l">Visibility</label><select><option>Private (only me)</option><option>My workspace</option><option>A tenant group</option><option>Whole tenant</option></select><div class="hint">Private content is available to you right away. Wider visibility needs approval first.</div></div></div>'
+   +'<div class="banner info"><div>Where the Skills "My skills" page lives (E2 or here) is still to be confirmed.</div></div>'
+   +api([['listEntries','Ready','GET /entries?owner=me'],['Status mapping','Design','Awaiting review, Approved, Rejected map to evaluation and lifecycle states'],['Reviewer feedback','Design','GET /evaluations/{id}/findings, review-decisions'],['Edit and resubmit','Ready','new draft from the version, then POST /drafts/{id}/submit'],['Visibility levels beyond public and tenant_private','Confirm','the design has two levels; four are in the plan']]);
+}
+
+/* ---------- 6 access requests (E5) ---------- */
+function reqDialog(){return '<div class="dlg"><div class="box" style="width:420px"><h2 style="margin-top:0">Request access</h2><p>"invoice-data-extractor" is restricted. The owner decides.</p><div class="field"><label class="l">Why do you need it?</label><textarea id="why">Needed for the quarterly close.</textarea></div><div class="row" style="justify-content:flex-end"><button class="btn" onclick="S.reqDlg=false;render()">Cancel</button><button class="btn primary" onclick="S.reqDlg=false;S.reqSent=true;render()">Send request</button></div></div></div>';}
+function setReq(i,st){S.reqs[i].st=st;render();}
+function s6(){
+  let c;
+  if(S.atab==='mine')c='<div class="card" style="max-width:640px;margin-bottom:12px"><div class="spread"><div><b>invoice-data-extractor</b> <span class="badge b-warn">restricted</span><div class="pill">Finance Systems</div></div>'+(S.reqSent?'<span class="badge b-info">Request sent</span>':'<button class="btn primary" onclick="S.reqDlg=true;render()">Request access</button>')+'</div></div><table class="table"><tr><th>Skill</th><th>Sent</th><th>Status</th></tr><tr><td>accessibility-audit</td><td>Last week</td><td><span class="badge b-ok">approved</span></td></tr>'+(S.reqSent?'<tr><td>invoice-data-extractor</td><td>Just now</td><td><span class="badge b-info">pending</span></td></tr>':'')+'</table>';
+  else c='<table class="table"><tr><th>Requester</th><th>Skill</th><th>Reason</th><th>Status</th><th></th></tr>'+S.reqs.map((r,i)=>'<tr><td><b>'+r.who+'</b></td><td>'+r.skill+'</td><td>'+esc(r.why)+'</td><td>'+(r.st==='pending'?'<span class="badge b-info">pending</span>':(r.st==='approved'?'<span class="badge b-ok">approved</span>':'<span class="badge b-bad">rejected</span>'))+'</td><td>'+(r.st==='pending'?'<button class="btn sm primary" onclick="setReq('+i+',\'approved\')">Approve</button> <button class="btn sm danger" onclick="setReq('+i+',\'rejected\')">Reject</button>':'')+'</td></tr>').join('')+'</table>';
+  return crumbs(['Marketplace','Access requests'])+'<h1>Access requests</h1><p class="sub">Ask for restricted skills, and decide on requests for skills you own.</p>'
+   +'<div class="tabsx"><button class="'+(S.atab==='mine'?'on':'')+'" onclick="S.atab=\'mine\';render()">My requests</button><button class="'+(S.atab==='owner'?'on':'')+'" onclick="S.atab=\'owner\';render()">Requests to approve <span class="badge b-bad">'+S.reqs.filter(r=>r.st==='pending').length+'</span></button></div>'+c
+   +'<div class="banner info"><div>Approving adds an entitlement for the requester in the same tenant. Other tenants never see the skill.</div></div>'
+   +api([['Create and decide access requests','To develop','no endpoint in the marketplace contract'],['Entitlement grants','Confirm','platform entitlements API (/entitlements); check it supports per-skill grants'],['Tenant isolation','Ready','enforced by tenant scope; add a cross-tenant test (E5-T8)'],['Notify owner and requester','Design','GET /me/notifications']]);
+}
+
+/* ---------- 7 notifications (E5) ---------- */
+function readN(id){const n=S.notes_.find(x=>x.id===id);n.r=true;render();}
+function s7(){
+  return crumbs(['Marketplace','Notifications'])+'<div class="spread"><div><h1>Notifications</h1><p class="sub">Updates on your submissions, scans and access requests.</p></div><button class="btn" onclick="S.notes_.forEach(n=>n.r=true);render()">Mark all as read</button></div>'
+   +(S.notes_.length?S.notes_.map(n=>'<div class="finding" style="'+(n.r?'':'background:#f5f9ff;border-color:#b9d0f5')+'"><span class="badge b-n">'+n.k+'</span><div style="flex:1"><div class="t">'+n.t+'</div><div>'+n.d+'</div><div class="pill">'+n.w+'</div></div>'+(n.r?'':'<button class="btn sm" onclick="readN('+n.id+')">Mark as read</button>')+'</div>').join(''):'<div class="empty">No notifications.</div>')
+   +'<div class="pill">Email copies are not planned until confirmed (E5-T9).</div>'
+   +api([['List notifications','Design','GET /me/notifications'],['Mark as read','Design','POST /me/notifications/{id}/read -> 204'],['Email delivery','Confirm','in-app only unless confirmed']]);
+}
+
+/* ---------- 8 github sources (E6) ---------- */
+const ALLOW=['github.com','ghe.example.com'];
+function linkGh(){
+  const v=(document.getElementById('ghu').value||'').trim();S.ghUrl=v;S.ghErr='';S.ghOk='';
+  if(!v){S.ghErr='Enter a repository address.';return render();}
+  let host='';try{host=new URL(v.startsWith('http')?v:'https://'+v).hostname;}catch(e){S.ghErr='That is not a valid address.';return render();}
+  if(!ALLOW.includes(host)){S.ghErr='"'+host+'" is not on the allowed list. Ask an admin to add it. (Requests to other hosts are blocked.)';return render();}
+  S.gh.unshift({url:host+new URL(v.startsWith('http')?v:'https://'+v).pathname,path:'/',scope:'Workspace',last:'syncing now',n:0,st:'syncing'});S.ghUrl='';S.ghOk='Linked. The first sync has started.';render();
+}
+function refGh(i){S.gh[i].st='synced';S.gh[i].last='just now';S.gh[i].err='';render();}
+function rmGh(i){S.gh.splice(i,1);render();}
+function s8(){
+  const stb=g=>({synced:'<span class="badge b-ok">synced</span>',failed:'<span class="badge b-bad">failed</span>',syncing:'<span class="badge b-info">syncing</span>'}[g.st]);
+  return crumbs(['Marketplace','GitHub sources'])+'<h1>GitHub sources</h1><p class="sub">Keep skills in GitHub and sync them into the marketplace. Synced content goes through the same security checks as uploads.</p>'
+   +'<div class="card" style="max-width:720px;margin-bottom:14px"><h3>Link a repository or folder</h3><div class="row"><input type="text" id="ghu" style="flex:1;min-width:260px" placeholder="https://github.com/org/repo/tree/main/skills" value="'+esc(S.ghUrl)+'"><button class="btn primary" onclick="linkGh()">Link</button></div><div class="hint">Try ghe.example.com/design/skills (allowed) or example.net/skills (blocked).</div>'+(S.ghErr?'<div class="banner bad"><div>'+esc(S.ghErr)+'</div></div>':'')+(S.ghOk?'<div class="banner ok"><div>'+S.ghOk+'</div></div>':'')+'</div>'
+   +'<table class="table"><tr><th>Source</th><th>Scope</th><th>Last sync</th><th>Skills</th><th>Status</th><th></th></tr>'+S.gh.map((g,i)=>'<tr><td><b>'+esc(g.url)+'</b><div class="pill">path '+g.path+'</div>'+(g.err?'<div style="color:var(--bad);font-size:12px">'+g.err+'</div>':'')+'</td><td>'+g.scope+'</td><td>'+g.last+'</td><td>'+g.n+'</td><td>'+stb(g)+'</td><td><button class="btn sm" onclick="refGh('+i+')">Refresh</button> <button class="btn sm danger" '+(g.scope.startsWith('Global')&&!isAdmin()?'disabled':'')+' onclick="rmGh('+i+')">Remove</button></td></tr>').join('')+'</table>'
+   +'<h2>Changes found since the last sync</h2><div class="finding"><span class="badge b-warn">Moved</span><div style="flex:1"><div class="t">sql-explainer is now sql-query-explainer</div><div>The registry entry is kept and renamed after you confirm.</div></div><button class="btn sm">Confirm</button></div><div class="finding"><span class="badge b-bad">Deleted</span><div style="flex:1"><div class="t">old-formatter was removed from the repository</div><div>It stays in the registry as orphaned until an admin retires it.</div></div><button class="btn sm">Review</button></div>'
+   +(isAdmin()?'':'<div class="pill">Global sources can only be added or removed by admins.</div>')
+   +api([['Link source, list, refresh, remove','To develop','not in the marketplace contract'],['Sync job with retries','To develop','platform job runner'],['Webhook and scheduled reconcile','To develop','push event or pipeline trigger, plus a fallback schedule'],['Token and host allowlist','To develop','secrets from the vault; never shown in the UI or logs'],['Security checks on synced files','To develop','same service as E4']]);
+}
+
+/* ---------- 9 collections (E7) ---------- */
+function s9(){
+  const list=S.coll.filter(c=>!S.cq||(c.name+c.desc+c.tags.join(' ')).toLowerCase().includes(S.cq.toLowerCase()));
+  return crumbs(['Marketplace','Collections'])+'<div class="spread"><div><h1>Collections</h1><p class="sub">Groups of skills that belong together.</p></div>'+(isAdmin()?'<button class="btn primary" onclick="S.edit={id:null,name:\'\',desc:\'\',tags:[],vis:\'tenant\',skills:[]};go(11)">+ New collection</button>':'')+'</div>'
+   +'<form class="row" style="margin-bottom:12px;max-width:520px" onsubmit="S.cq=document.getElementById(\'cq\').value;render();return false"><input type="text" id="cq" style="flex:1" placeholder="Search collections" value="'+esc(S.cq)+'"><button class="btn primary" type="submit">Search</button></form>'
+   +(list.length?'<div class="grid">'+list.map(c=>'<div class="card click" onclick="S.cur=\''+c.id+'\';S.q2=\'\';go(10)"><div class="spread"><b>'+esc(c.name)+'</b><span class="badge b-n">'+c.vis+'</span></div><p style="margin:6px 0 10px;color:var(--muted)">'+esc(c.desc)+'</p><span class="pill">'+c.skills.length+' skills</span><div style="margin-top:8px">'+c.tags.map(t=>'<span class="chip">'+t+'</span>').join('')+'</div></div>').join('')+'</div>':'<div class="empty"><div class="big">&#128214;</div><h2>No collections match</h2><button class="btn" onclick="S.cq=\'\';render()">Clear search</button></div>')
+   +api([['Collections as registry cards (kind collection)','Confirm','platform /catalog; the marketplace contract has no collection endpoints'],['Create, edit, delete','To develop','admin only; deleting keeps the skills'],['Search and tags','To develop','re-index when metadata or tags change (E7-T8)'],['Visibility','Confirm','same rules as skills, with tenant scope']]);
+}
+function delDialog(){const c=S.coll.find(x=>x.id===S.cdel);return '<div class="dlg"><div class="box"><h2 style="margin-top:0">Delete "'+esc(c.name)+'"?</h2><p>The collection is removed. Its '+c.skills.length+' skills are not deleted and stay in the library.</p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="S.cdel=null;render()">Cancel</button><button class="btn danger" onclick="S.coll=S.coll.filter(x=>x.id!==S.cdel);S.cdel=null;go(9)">Delete</button></div></div></div>';}
+
+/* ---------- 10 collection detail (E7) ---------- */
+function s10(){
+  const c=S.coll.find(x=>x.id===S.cur)||S.coll[0];if(!c)return '<div class="empty">No collection.</div>';
+  const q=(S.q2||'').toLowerCase();const sk=c.skills.filter(s=>!q||(s+ALLSK[s]).toLowerCase().includes(q));
+  return crumbs(['Marketplace','<a style="color:var(--accent);cursor:pointer" onclick="go(9)">Collections</a>',esc(c.name)])+'<div class="spread"><div><h1>'+esc(c.name)+' <span class="badge b-n">'+c.vis+'</span></h1><p class="sub">'+esc(c.desc)+'</p><div>'+c.tags.map(t=>'<span class="chip">'+t+'</span>').join('')+'</div></div>'
+   +'<div class="row"><button class="btn" onclick="go(9)">Back to collections</button>'+(isAdmin()?'<button class="btn" onclick="S.edit=JSON.parse(JSON.stringify(S.coll.find(x=>x.id===S.cur)));go(11)">Edit</button><button class="btn danger" onclick="S.cdel=S.cur;render()">Delete</button>':'')+'</div></div>'
+   +'<form class="row" style="margin:14px 0;max-width:520px" onsubmit="S.q2=document.getElementById(\'q2\').value;render();return false"><input type="text" id="q2" style="flex:1" placeholder="Search in this collection" value="'+esc(S.q2||'')+'"><button class="btn primary" type="submit">Search</button></form>'
+   +(sk.length?'<div class="grid">'+sk.map(s=>'<div class="card"><b>'+s+'</b><p style="margin:6px 0;color:var(--muted)">'+ALLSK[s]+'</p><button class="btn sm" onclick="go(9)">Open in library</button></div>').join('')+'</div>':'<div class="empty"><h2>No skills match</h2></div>')
+   +api([['Collection card','Confirm','GET /catalog/{id} (kind collection)'],['Skills in a collection','To develop','relation between collection and skills'],['In-collection search','To develop','scoped /catalog/search']]);
+}
+
+/* ---------- 11 edit collection (E7) ---------- */
+function saveColl(){
+  const e=S.edit;e.name=document.getElementById('cn').value;e.desc=document.getElementById('cd').value;e.vis=document.getElementById('cv').value;
+  e.skills=Object.keys(ALLSK).filter(s=>document.getElementById('sk_'+s).checked);
+  if(!e.name.trim()){S.edErr='A name is required.';return render();}
+  S.edErr='';const norm=e.tags.map(t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-'));e.tags=norm.filter((t,i)=>norm.indexOf(t)===i);
+  if(e.id){const i=S.coll.findIndex(x=>x.id===e.id);S.coll[i]=e;}else{e.id=e.name.toLowerCase().replace(/[^a-z0-9]+/g,'-');S.coll.push(e);}
+  S.cur=e.id;go(10);
+}
+function addTag(){const el=document.getElementById('tg');const v=el.value.trim();if(!v)return;S.edit.name=document.getElementById('cn').value;S.edit.desc=document.getElementById('cd').value;S.edit.tags.push(v);render();}
+function s11(){
+  if(!isAdmin())return crumbs(['Marketplace','Collections'])+forbidden('Only admins create and edit collections.');
+  const e=S.edit||{id:null,name:'',desc:'',tags:[],vis:'tenant',skills:[]};
+  return crumbs(['Marketplace','Collections',e.id?'Edit':'New'])+'<h1>'+(e.id?'Edit collection':'New collection')+'</h1><p class="sub">Name it, describe it, and pick the skills it contains.</p>'
+   +(S.edErr?'<div class="banner bad"><div>'+S.edErr+'</div></div>':'')
+   +'<div class="split" style="grid-template-columns:1fr 1fr"><div><div class="field"><label class="l">Name</label><input type="text" id="cn" value="'+esc(e.name)+'"></div><div class="field"><label class="l">Description</label><textarea id="cd">'+esc(e.desc)+'</textarea></div>'
+   +'<div class="field"><label class="l">Visibility</label><select id="cv">'+[['tenant','Whole tenant'],['workspace','Workspace only']].map(o=>'<option value="'+o[0]+'" '+(e.vis===o[0]?'selected':'')+'>'+o[1]+'</option>').join('')+'</select><div class="hint">A skill in the collection stays as visible as its own rule allows.</div></div>'
+   +'<div class="field"><label class="l">Tags</label><div>'+e.tags.map((t,i)=>'<span class="chip">'+esc(t)+' <span class="x" onclick="S.edit.tags.splice('+i+',1);render()">&#10005;</span></span>').join('')+'</div><div class="row" style="margin-top:6px"><input type="text" id="tg" style="flex:1" placeholder="Add a tag"><button class="btn" onclick="addTag()">Add</button></div><div class="hint">Tags are lower-cased and duplicates are merged when you save.</div></div></div>'
+   +'<div class="card"><h3>Skills in this collection</h3>'+Object.keys(ALLSK).map(s=>'<label class="row" style="padding:6px 0;border-bottom:1px solid var(--line2)"><input type="checkbox" id="sk_'+s+'" '+(e.skills.includes(s)?'checked':'')+'> <div><b>'+s+'</b><div class="pill">'+ALLSK[s]+'</div></div></label>').join('')+'</div></div>'
+   +'<div class="row" style="margin-top:14px"><button class="btn" onclick="go(S.edit&&S.edit.id?10:9)">Cancel</button><button class="btn primary" onclick="saveColl()">Save collection</button></div>'
+   +api([['Create, update','To develop','POST/PUT collection; admin only'],['Tag normalization and controlled list','Confirm','decision needed: free-form or controlled (E7-T7)'],['Skill picker data','Partial','listEntries for skills the admin can see']]);
+}
+
+/* ---------- 12 add skills and metadata (E7) ---------- */
+function extOk(i,v){const e=S.ext[i];e.ok=v;render();}
+function extEdit(i){const e=S.ext[i];const el=document.getElementById('ev'+i);e.v=el.value;e.ok=!!e.v.trim();e.src=e.src==='missing'?'entered':(e.src==='AI suggested'?'edited':e.src);e.conf=null;render();}
+function s12(){
+  if(!isAdmin())return crumbs(['Marketplace','Collections'])+forbidden('Adding skills to collections is for admins.');
+  const allOk=S.ext.every(e=>e.ok);
+  const stepper='<div class="steps">'+['Add files','Check what we found','Save'].map((x,i)=>'<div class="step '+(S.extStep===i+1?'on':(S.extStep>i+1?'done':''))+'" onclick="S.extStep='+(i+1)+';render()"><span class="n">'+(S.extStep>i+1?'&#10003;':(i+1))+'</span>'+x+'</div>').join('')+'</div>';
+  let c;
+  if(S.extStep===1)c='<div class="drop" onclick="S.extStep=2;render()"><div style="font-size:30px">&#128230;</div><b>Drop a SKILL.md, a zip or a folder here</b><div class="pill">or click to use the sample file</div></div><div class="banner info"><div>Uploaded files are scanned first (same checks as the Scan results screen). Anything that fails never reaches this step.</div></div>';
+  else if(S.extStep===2){
+    c='<div class="banner ok"><div>Scan passed for incident-postmortem-writer (3 files).</div></div><p class="sub">Name, description and license were read from SKILL.md. Tags and the summary are suggestions. Confirm or edit each line before you save.</p>'
+     +'<table class="table"><tr><th>Field</th><th>Value</th><th>Source</th><th>Confirm</th></tr>'+S.ext.map((e,i)=>'<tr><td><b>'+e.l+'</b></td><td><input type="text" id="ev'+i+'" value="'+esc(e.v)+'" '+(e.need&&!e.v?'placeholder="Required: enter a license (for example Apache-2.0)"':'')+' onchange="extEdit('+i+')"></td><td>'+({parsed:'<span class="badge b-ok">from SKILL.md</span>',missing:'<span class="badge b-bad">missing</span>',entered:'<span class="badge b-n">entered</span>',edited:'<span class="badge b-n">edited</span>'}[e.src]||'<span class="badge b-info">AI suggested</span>')+(e.conf!==null?'<div class="pill">confidence '+Math.round(e.conf*100)+'%'+(e.conf<0.7?' &middot; <b style="color:var(--warn)">low, please check</b>':'')+'</div>':'')+'</td><td>'+(e.ok?'<span class="badge b-ok">confirmed</span>':'<button class="btn sm primary" '+(e.v.trim()?'':'disabled')+' onclick="extOk('+i+',true)">Confirm</button>')+'</td></tr>').join('')+'</table>'
+     +'<div class="banner info"><div><b>Tags cleaned up:</b> "Post-Mortem" and "postmortem" were merged into "postmortem". Tags are lower-cased and de-duplicated.</div></div>'
+     +'<div class="row" style="margin-top:10px"><button class="btn" onclick="S.extStep=1;render()">Back</button><button class="btn primary" '+(allOk?'':'disabled')+' onclick="S.extStep=3;render()">Continue</button>'+(allOk?'':'<span class="pill">Confirm every line to continue.</span>')+'</div>';
+  }else c='<div class="banner ok"><div><b>Saved.</b> incident-postmortem-writer was added to "Writing and communication". Search will include the new tags shortly.</div></div><div class="row"><button class="btn" onclick="go(10,{cur:\'writing-and-comms\'})">Open the collection</button><button class="btn" onclick="S.extStep=1;S.ext.forEach(e=>e.ok=e.src===\'parsed\');render()">Add another</button></div>';
+  return crumbs(['Marketplace','Collections','Add skills'])+'<h1>Add skills and check metadata</h1>'+stepper+c
+   +api([['Read name, description, license from SKILL.md','Ready','parser.py reads the draft; same data as the draft sections'],['AI tag and summary suggestions','To develop','through the Model Gateway; an admin always confirms'],['Missing or low-confidence prompts','To develop','confidence value from the suggestion call'],['Save, then re-index','To develop','updates the collection and search']]);
+}
+render();
+</script>
+</body>
+</html>

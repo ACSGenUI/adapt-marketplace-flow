@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills Module screens (E2 and E3 mockup)</title>
+<style>
+:root{
+  --bg:#f4f5f7; --surface:#fff; --line:#dcdfe4; --line2:#eceef1; --text:#1f2328; --muted:#606873;
+  --accent:#2c6ee5; --accent-bg:#e8f0fd; --navy:#14233b;
+  --ok:#1b7f4a; --ok-bg:#e3f4e8; --warn:#a15c00; --warn-bg:#fff3dc; --bad:#b3261e; --bad-bg:#fbe4e4; --info:#3b5b8a; --info-bg:#e4eef8;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;color:var(--text);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+.mock{background:var(--navy);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.mock b{font-size:13px;letter-spacing:.2px}
+.mock .tabs{display:flex;flex-wrap:wrap;gap:4px}
+.mock .tabs button{background:#243a5c;border:0;color:#cfe0ff;border-radius:6px;padding:5px 9px;font-size:12px;cursor:pointer}
+.mock .tabs button.on{background:#fff;color:var(--navy);font-weight:600}
+.mock label{font-size:12px;color:#cfe0ff;display:flex;gap:6px;align-items:center}
+.mock select{background:#243a5c;border:0;color:#fff;border-radius:6px;padding:4px 6px;font-size:12px}
+.app{max-width:1240px;margin:16px auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.top{display:flex;align-items:center;gap:22px;padding:10px 18px;border-bottom:1px solid var(--line);background:#fff}
+.logo{font-weight:700;color:#d31f1f;letter-spacing:.3px}
+.top nav{display:flex;gap:16px;flex:1}
+.top nav span{color:var(--muted);padding:6px 2px;cursor:default}
+.top nav span.on{color:var(--text);font-weight:600;border-bottom:2px solid var(--accent)}
+.who{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.av{width:28px;height:28px;border-radius:50%;background:var(--accent-bg);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:12px}
+.main{padding:20px 24px 28px;min-height:520px;background:#fff}
+.crumbs{font-size:12px;color:var(--muted);margin-bottom:6px}
+.crumbs a{color:var(--accent);cursor:pointer;text-decoration:none}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:16px;margin:18px 0 8px}
+h3{font-size:12px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.sub{color:var(--muted);margin:0 0 16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:18px;padding:6px 14px;cursor:pointer;font-weight:600;font-size:13px}
+.btn:hover{background:#f1f3f6}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#1f5dc8}
+.btn.danger{color:var(--bad);border-color:#e7b4b0}
+.btn.sm{padding:3px 10px;font-size:12px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+input[type=text],select,textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+.field{margin-bottom:12px}
+.field label.l{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+.hint{font-size:12px;color:var(--muted);margin-top:3px}
+.chip{display:inline-flex;gap:6px;align-items:center;background:#eef1f5;border-radius:12px;padding:2px 9px;font-size:12px;margin:2px 4px 2px 0}
+.chip.dash{background:#fff;border:1px dashed #b5bcc6;color:var(--muted)}
+.chip .x{cursor:pointer;color:var(--muted)}
+.badge{display:inline-block;border-radius:4px;padding:1px 7px;font-size:11px;font-weight:600}
+.b-ok{background:var(--ok-bg);color:var(--ok)} .b-warn{background:var(--warn-bg);color:var(--warn)} .b-bad{background:var(--bad-bg);color:var(--bad)} .b-info{background:var(--info-bg);color:var(--info)} .b-n{background:#eceef1;color:#4a525c}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+.card.click{cursor:pointer} .card.click:hover{border-color:var(--accent);box-shadow:0 1px 6px rgba(44,110,229,.15)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.table{width:100%;border-collapse:collapse}
+.table th{text-align:left;font-size:12px;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+.table td{padding:10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.table tr.click:hover{background:#f7f9fc;cursor:pointer}
+.tabsx{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:14px 0}
+.tabsx button{border:0;background:none;padding:8px 14px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;font-weight:600}
+.tabsx button.on{color:var(--text);border-bottom-color:var(--accent)}
+.banner{border-radius:8px;padding:10px 12px;margin:10px 0;display:flex;gap:10px;align-items:flex-start}
+.banner.bad{background:var(--bad-bg);color:#6e1712} .banner.warn{background:var(--warn-bg);color:#5c3600} .banner.info{background:var(--info-bg);color:#22405f} .banner.ok{background:var(--ok-bg);color:#0f4d2c}
+.skel{background:linear-gradient(90deg,#eceef1,#f6f7f9,#eceef1);border-radius:8px;height:110px}
+.empty{text-align:center;padding:40px 10px;color:var(--muted)}
+.empty .big{font-size:34px}
+.tree div{padding:4px 8px;border-radius:5px;cursor:pointer;font-family:Consolas,Menlo,monospace;font-size:12px}
+.tree div:hover{background:#f1f3f6} .tree div.on{background:var(--accent-bg);color:var(--accent)}
+pre{background:#101722;color:#d6e2f5;border-radius:8px;padding:12px;overflow:auto;font-size:12px;margin:0;line-height:1.5;white-space:pre-wrap}
+.md h4{margin:10px 0 4px;font-size:15px} .md p,.md li{line-height:1.5}
+.steps{display:flex;gap:6px;margin:6px 0 18px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:16px;background:#eef1f5;color:var(--muted);cursor:pointer;font-weight:600;font-size:12px}
+.step .n{width:18px;height:18px;border-radius:50%;background:#cfd5dd;color:#fff;display:grid;place-items:center;font-size:11px}
+.step.on{background:var(--accent-bg);color:var(--accent)} .step.on .n{background:var(--accent)}
+.step.done .n{background:var(--ok)}
+.drop{border:2px dashed #b5c5e6;border-radius:12px;background:#f7f9fe;padding:44px 20px;text-align:center;cursor:pointer}
+.drop:hover{background:#eef3fd}
+.bar{height:8px;background:#eceef1;border-radius:4px;overflow:hidden} .bar i{display:block;height:100%;background:var(--accent)}
+.split{display:grid;grid-template-columns:270px 1fr;gap:18px}
+.snav{border:1px solid var(--line);border-radius:10px;overflow:hidden;align-self:start}
+.snav div{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line2);cursor:pointer;font-size:13px}
+.snav div:last-child{border-bottom:0} .snav div:hover{background:#f7f9fc} .snav div.on{background:var(--accent-bg);font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.d-ok{background:#2d9d5c}.d-warn{background:#e0952a}.d-block{background:#d64545}.d-nc{background:#c3c9d1}
+.snav small{margin-left:auto;color:var(--muted);font-size:10px;text-align:right;font-weight:400}
+.sec-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap}
+.finding{display:flex;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;align-items:flex-start}
+.finding .t{font-weight:600}
+.dev{border:1px dashed #b5bcc6;border-radius:10px;padding:12px;color:var(--muted);background:#fafbfc}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:6px 12px;font-size:13px}
+.kv div:nth-child(odd){color:var(--muted)}
+.api{margin-top:26px;border-top:2px dashed var(--line);padding-top:12px}
+.api .a{display:flex;gap:10px;align-items:center;padding:3px 0;font-size:12px;flex-wrap:wrap}
+.api code{background:#eef1f5;border-radius:4px;padding:1px 6px;font-size:11px}
+.dlg{position:fixed;inset:0;background:rgba(20,35,59,.45);display:grid;place-items:center;z-index:9}
+.dlg .box{background:#fff;border-radius:12px;padding:20px;max-width:420px}
+.pill{font-size:11px;color:var(--muted)}
+.sw{display:flex;gap:8px;align-items:center}
+.sw .t{width:34px;height:20px;border-radius:10px;background:#c3c9d1;position:relative;cursor:pointer}
+.sw .t::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+.sw .t.on{background:var(--accent)} .sw .t.on::after{left:16px}
+@media (max-width:820px){.split{grid-template-columns:1fr}.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* ---------- sample data (all fictional) ---------- */
+const SKILLS = [
+  {id:'meeting-notes-summarizer',desc:'Turns raw meeting transcripts into structured summaries with decisions and action items.',team:'Consulting Delivery',ver:'1.2.0',state:'active',avail:'available',vis:'public',tags:['summarization','meetings'],license:'Apache-2.0',cat:'Productivity',upd:'12 Nov 2026'},
+  {id:'workfront-review-intelligence',desc:'Reviews Workfront project status and flags schedule and budget risks.',team:'Customer Solutions',ver:'3.0.1',state:'active',avail:'available',vis:'tenant_private',tags:['workfront','risk'],license:'Proprietary',cat:'Project management',upd:'03 Nov 2026'},
+  {id:'accessibility-audit',desc:'Checks pages and documents against WCAG 2.1 AA and explains each failure.',team:'Experience Design',ver:'0.9.4',state:'active',avail:'available',vis:'public',tags:['a11y','wcag'],license:'MIT',cat:'Quality',upd:'28 Oct 2026'},
+  {id:'brand-voice-checker',desc:'Scores copy against a brand voice guide and suggests rewrites.',team:'Content Studio',ver:'2.1.0',state:'deprecated',avail:'available',vis:'public',tags:['content','brand'],license:'Apache-2.0',cat:'Content',upd:'15 Sep 2026'},
+  {id:'sql-query-explainer',desc:'Explains SQL queries in plain language and spots performance problems.',team:'Data Engineering',ver:'1.0.3',state:'active',avail:'available',vis:'public',tags:['sql','data'],license:'MIT',cat:'Data',upd:'01 Nov 2026'},
+  {id:'release-notes-writer',desc:'Drafts release notes from merged pull requests and tickets.',team:'Platform Engineering',ver:'1.4.2',state:'active',avail:'available',vis:'tenant_private',tags:['release','git'],license:'Apache-2.0',cat:'Engineering',upd:'09 Nov 2026'}
+];
+const MY = [
+  {id:'meeting-notes-summarizer',ver:'1.2.0',state:'active',upd:'12 Nov 2026'},
+  {id:'sprint-retro-facilitator',ver:'0.3.0',state:'proposed',upd:'22 Nov 2026'},
+  {id:'customer-email-triager',ver:'1.0.0',state:'evaluated',upd:'20 Nov 2026'},
+  {id:'incident-postmortem-helper',ver:'0.1.0',state:'approved',upd:'18 Nov 2026'}
+];
+const SECTIONS = [
+ {id:'identity',label:'Identity'},{id:'instructions',label:'Instructions'},{id:'ownership',label:'Ownership'},
+ {id:'licensing',label:'Licensing',req:'Base'},{id:'authorship',label:'Authorship',req:'Base'},{id:'data_handling',label:'Data handling',req:'Base'},
+ {id:'references',label:'References'},{id:'scripts',label:'Scripts'},{id:'assets',label:'Assets'},
+ {id:'compatibility',label:'Compatibility',req:'Verified'},{id:'connectors',label:'Connectors',req:'Base'},{id:'deployment_targets',label:'Deployment targets',req:'Base'},
+ {id:'skill_dependencies',label:'Skill dependencies'},{id:'trigger_examples',label:'Trigger examples',req:'Verified'},{id:'evals',label:'Evals',req:'Verified'},{id:'level',label:'Level'}
+];
+const FIELDS = {
+ identity:[['name','Name','text'],['version','Version','text','Semantic version, for example 1.0.0'],['category','Category','select',['','Productivity','Project management','Quality','Content','Data','Engineering']],['tags','Tags','tags'],['languages','Languages','tags']],
+ instructions:[['description','Description','textarea','Shown in search results. Keep it short.',3],['body','SKILL.md body','textarea','Markdown. This becomes the body of SKILL.md.',8]],
+ ownership:[['owner','Owner','text'],['email','Email','text'],['team','Team','text'],['repo_url','Repository URL','text'],['contact_channel','Contact channel','text'],['security_contact','Security contact','text','Recommended']],
+ licensing:[['license','License (SPDX)','select',['','Apache-2.0','MIT','BSD-3-Clause','Proprietary']],['release_notes','Release notes','textarea']],
+ authorship:[['ai_generated_level','AI-generated level','select',['','None','Assisted','Mostly AI-generated','Fully AI-generated']],['tools_used','AI tools used','tags']],
+ data_handling:[['personal_data','Reads personal data','toggle'],['sends_data_externally','Sends data externally','toggle'],['external_services','External services','tags'],['retention','Retention','select',['None','Session only','30 days','Indefinite']]],
+ references:[['files','Reference files','files']],
+ scripts:[['files','Script files','files'],['perm','Derived permissions (confirm each)','perms']],
+ assets:[['files','Asset files','files']],
+ compatibility:[['models','Models','tags'],['clients','Clients','tags']],
+ connectors:[['connectors','Required connectors','tags'],['none','No connectors needed','toggle']],
+ deployment_targets:[['targets','Deployment targets','checks',['ADAPT harness','Claude Code','VS Code extension','Chrome extension']],['visibility','Visibility','radio',['public','tenant_private']]],
+ skill_dependencies:[['dependencies','Depends on skills','tags']],
+ trigger_examples:[['should_trigger','Should trigger (5)','lines'],['should_not_trigger','Should not trigger (5)','lines'],['edge_cases','Edge cases (3)','lines']],
+ evals:[['cases','Eval cases','lines'],['card','Skill card','textarea']],
+ level:[['requested_level','Requested level','radio',['base','verified','certified']]]
+};
+const SRC = {identity:'parsed',instructions:'parsed',ownership:'derived',licensing:'parsed',authorship:'parsed',data_handling:'parsed',references:'parsed',scripts:'parsed',assets:'parsed',compatibility:'parsed',connectors:'parsed',deployment_targets:'parsed',skill_dependencies:'parsed',trigger_examples:'parsed',evals:'parsed',level:'entered'};
+const FILES = {
+ 'SKILL.md':'---\nname: meeting-notes-summarizer\ndescription: Turns raw meeting transcripts into structured summaries.\n---\n\n# Meeting notes summarizer\n\n1. Read the transcript.\n2. Extract decisions and action items.\n3. Produce a summary using the template in assets/.',
+ 'adapt-skill.yml':'skill:\n  name: meeting-notes-summarizer\n  version: 1.2.0\nlicense:\n  spdx: Apache-2.0\nrequested_level: base\nvisibility: public',
+ 'references/style-guide.md':'# Style guide\nUse plain language. Keep summaries under 300 words.',
+ 'scripts/summarize.py':'import sys\n\ndef main(text):\n    # naive demo\n    return text[:300]\n\nif __name__ == "__main__":\n    print(main(sys.stdin.read()))',
+ 'scripts/requirements.txt':'requests==2.32.3',
+ 'assets/template.docx':'(binary file, 14 KB)'
+};
+
+/* ---------- state ---------- */
+const NAMES=['Skills library','Skill detail','My skills','Add a skill','Package upload','Draft editor','Preflight results','Preview','Submit','My drafts'];
+const S = {screen:1, role:'author', notes:true, skill:SKILLS[0], lib:'loaded', q:'', tab:'overview', file:'SKILL.md', up:'idle', upPct:0,
+  sec:'identity', ed:'normal', pf:'idle', sub:'idle', origin:'package', dlg:null, saved:'', focus:null, ptab:'rendered', touched:{}, checked:false,
+  drafts:[{id:'d1',name:'sprint-retro-facilitator',origin:'package',pct:81,upd:'22 Nov 2026'},{id:'d2',name:'(untitled)',origin:'form',pct:12,upd:'21 Nov 2026'},{id:'d3',name:'customer-email-triager',origin:'package',pct:56,upd:'19 Nov 2026'}], vals:null};
+
+function parsedVals(){return {
+ identity:{name:'meeting-notes-summarizer',version:'1.2.0',category:'Productivity',tags:['summarization','meetings'],languages:['en']},
+ instructions:{description:'Turns raw meeting transcripts into structured summaries with decisions and action items.',body:'# Meeting notes summarizer\n\n1. Read the transcript.\n2. Extract decisions and action items.\n3. Produce a summary using the template in assets/.'},
+ ownership:{owner:'Alex Author',email:'alex.author@example.com',team:'Consulting Delivery',repo_url:'https://github.com/example/meeting-notes',contact_channel:'#meeting-notes',security_contact:''},
+ licensing:{license:'',release_notes:'First release.'},authorship:{ai_generated_level:'',tools_used:[]},data_handling:{external_services:[],retention:'None'},
+ references:{files:['references/style-guide.md']},scripts:{files:['scripts/summarize.py','scripts/requirements.txt'],perm:{net:true,fs:true,proc:false,confirmed:false}},assets:{files:['assets/template.docx']},
+ compatibility:{models:[],clients:[]},connectors:{connectors:[]},deployment_targets:{targets:[],visibility:'public'},skill_dependencies:{dependencies:[]},
+ trigger_examples:{should_trigger:[],should_not_trigger:[],edge_cases:[]},evals:{cases:[],card:''},level:{requested_level:'base'}};}
+function emptyVals(){const v={};SECTIONS.forEach(s=>v[s.id]={});v.ownership={owner:'Alex Author',email:'alex.author@example.com'};v.level={requested_level:'base'};v.deployment_targets={visibility:'public'};v.scripts={files:[],perm:{net:false,fs:false,proc:false,confirmed:false}};return v;}
+S.vals=parsedVals();
+
+/* ---------- logic ---------- */
+const arr=x=>Array.isArray(x)&&x.length>0;
+function lvl(){return (S.vals.level&&S.vals.level.requested_level)||'base';}
+function missing(id){
+  const v=S.vals[id]||{};const L=lvl();
+  if(id==='licensing'&&!v.license)return true;
+  if(id==='authorship'&&!v.ai_generated_level)return true;
+  if(id==='data_handling'&&(typeof v.personal_data!=='boolean'||typeof v.sends_data_externally!=='boolean'))return true;
+  if(id==='connectors'&&!(arr(v.connectors)||v.none===true))return true;
+  if(id==='deployment_targets'&&!arr(v.targets))return true;
+  if(L!=='base'){
+    if(id==='compatibility'&&!arr(v.models))return true;
+    if(id==='trigger_examples'&&!(arr(v.should_trigger)&&arr(v.should_not_trigger)&&arr(v.edge_cases)))return true;
+    if(id==='evals'&&!arr(v.cases))return true;
+  }
+  return false;
+}
+function warnCond(id){
+  const v=S.vals[id]||{};
+  if(id==='ownership'&&v.owner&&!v.security_contact)return 'Security contact is missing';
+  if(id==='scripts'&&v.perm&&!v.perm.confirmed&&(v.perm.net||v.perm.fs||v.perm.proc))return 'Script permissions need your confirmation';
+  return null;
+}
+function hasVal(id){const v=S.vals[id]||{};return Object.keys(v).some(k=>{const x=v[k];if(k==='__c')return false;if(Array.isArray(x))return x.length>0;if(x&&typeof x==='object')return true;if(typeof x==='boolean')return true;return x!==''&&x!==undefined&&x!==null;});}
+function status(id){
+  if(missing(id))return (S.touched[id]||S.origin==='package'||S.checked)?'block':'nc';
+  if(warnCond(id))return 'warn';
+  return hasVal(id)?'ok':'nc';
+}
+const MSG={licensing:['License is missing','Choose an SPDX license identifier.'],authorship:['AI-generated level is not declared','State how much of the skill was produced with AI.'],data_handling:['Data handling is not declared','Answer both questions: reads personal data, sends data externally.'],connectors:['Connectors are not declared','List required connectors, or confirm that none are needed.'],deployment_targets:['No deployment target selected','Choose where this skill may run.'],compatibility:['Compatibility is required for Verified','List supported models and clients.'],trigger_examples:['Trigger examples are required for Verified','Add examples that should trigger, should not trigger, and edge cases.'],evals:['Evals are required for Verified','Add at least one eval case.']};
+function findings(){const f=[];SECTIONS.forEach(s=>{
+  if(missing(s.id)&&MSG[s.id]&&(S.origin==='package'||S.checked||S.touched[s.id]))f.push({sev:'block',sec:s.id,t:MSG[s.id][0],d:MSG[s.id][1]});
+  const w=warnCond(s.id);if(w)f.push({sev:'warn',sec:s.id,t:w,d:s.id==='scripts'?'Network and file access detected in scripts/summarize.py. Confirm each permission.':'Add a contact so security issues can be reported.'});});
+  const d=(S.vals.instructions.description||'');if(d.length>80)f.push({sev:'info',sec:'instructions',t:'Description is long ('+d.length+' characters)',d:'Shorter descriptions read better in search results.'});
+  return f;}
+function stBadge(s){return {ok:'<span class="badge b-ok">ok</span>',warn:'<span class="badge b-warn">warn</span>',block:'<span class="badge b-bad">block</span>',nc:'<span class="badge b-n">not checked</span>'}[s];}
+function stateBadge(s){const m={active:'b-ok',deprecated:'b-warn',proposed:'b-info',evaluated:'b-info',approved:'b-info',retired:'b-n'};return '<span class="badge '+(m[s]||'b-n')+'">'+s+'</span>';}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function can(){return S.role==='author';}
+
+/* ---------- shell ---------- */
+function api(items){
+  if(!S.notes)return '';
+  const c={Ready:'b-ok',Partial:'b-warn','To develop':'b-bad',Confirm:'b-info'};
+  return '<div class="api"><h3>Backend APIs behind this screen</h3>'+items.map(i=>'<div class="a"><span class="badge '+c[i[1]]+'" style="min-width:78px;text-align:center">'+i[1]+'</span><b>'+i[0]+'</b><code>'+i[2]+'</code></div>').join('')+'</div>';
+}
+function crumbs(a){return '<div class="crumbs">'+a.map(x=>x[1]?'<a onclick="go('+x[1]+')">'+x[0]+'</a>':x[0]).join(' &rsaquo; ')+'</div>';}
+function stepper(cur){
+  const st=[[5,'Upload'],[6,'Edit sections'],[7,'Checks'],[8,'Preview'],[9,'Submit']].filter(x=>S.origin==='package'||x[0]!==5);
+  return '<div class="steps">'+st.map((x,i)=>'<div class="step '+(x[0]===cur?'on':(x[0]<cur?'done':''))+'" onclick="go('+x[0]+')"><span class="n">'+(x[0]<cur?'&#10003;':(i+1))+'</span>'+x[1]+'</div>').join('')+'</div>';
+}
+function forbidden(){return '<div class="empty"><div class="big">&#128274;</div><h2>You do not have access</h2><p>Your role cannot use this page. The API answered 403, and the UI shows this instead of an error.</p><button class="btn" onclick="go(1)">Back to the library</button></div>';}
+
+function render(){
+  const body=[s1,s2,s3,s4,s5,s6,s7,s8,s9,s10][S.screen-1]();
+  document.getElementById('root').innerHTML=
+   '<div class="mock"><b>Skills Module screens (mockup, sample data)</b><div class="tabs">'+NAMES.map((n,i)=>'<button class="'+(S.screen===i+1?'on':'')+'" onclick="go('+(i+1)+')">'+(i+1)+' '+n+'</button>').join('')+'</div>'
+   +'<label><input type="checkbox" '+(S.notes?'checked':'')+' onchange="S.notes=this.checked;render()"> API notes</label>'
+   +'<label>View as <select onchange="S.role=this.value;render()"><option value="author" '+(S.role==='author'?'selected':'')+'>Author (can create)</option><option value="reader" '+(S.role==='reader'?'selected':'')+'>Reader (read only)</option></select></label></div>'
+   +'<div class="app"><div class="top"><span class="logo">ADAPT</span><nav><span>Playground</span><span>Library</span><span>Connections</span><span class="on">Marketplace</span><span>Manage</span></nav><div class="who"><span>tenant: internal</span><div class="av">AA</div></div></div><div class="main">'+body+'</div></div>'
+   +(S.dlg?dialog():'');
+  if(S.focus){const e=document.getElementById(S.focus);if(e){e.focus();if(e.setSelectionRange&&e.value)e.setSelectionRange(e.value.length,e.value.length);}S.focus=null;}
+}
+function go(n,extra){S.screen=n;if(extra)Object.assign(S,extra);window.scrollTo(0,0);render();}
+function dialog(){return '<div class="dlg"><div class="box"><h2 style="margin-top:0">Delete this draft?</h2><p>"'+esc(S.dlg.name)+'" and its files will be removed. This cannot be undone.</p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="S.dlg=null;render()">Cancel</button><button class="btn danger" onclick="S.drafts=S.drafts.filter(d=>d.id!==S.dlg.id);S.dlg=null;render()">Delete</button></div></div></div>';}
+function newDraft(origin){S.origin=origin;S.vals=origin==='package'?parsedVals():emptyVals();S.touched={};S.checked=false;S.pf='idle';S.sub='idle';S.saved='';S.sec='identity';S.up='idle';}
+
+/* ---------- 1 library ---------- */
+function s1(){
+  const list=SKILLS.filter(s=>!S.q||(s.id+s.desc).toLowerCase().includes(S.q.toLowerCase()));
+  let res;
+  if(S.lib==='loading')res='<div class="grid">'+'<div class="skel"></div>'.repeat(6)+'</div>';
+  else if(S.lib==='forbidden')res=forbidden();
+  else if(S.lib==='error')res='<div class="banner bad"><div><b>Could not load skills.</b> Something went wrong on our side. <a style="cursor:pointer;color:var(--accent)" onclick="S.lib=\'loaded\';render()">Try again</a></div></div>';
+  else if(S.lib==='empty'||!list.length)res='<div class="empty"><div class="big">&#128269;</div><h2>No skills match your search</h2><p>Try different words or clear the filters.</p><button class="btn" onclick="S.q=\'\';S.lib=\'loaded\';render()">Clear search</button></div>';
+  else res='<div class="grid">'+list.map(s=>'<div class="card click" onclick="go(2,{skill:SKILLS.find(x=>x.id===\''+s.id+'\'),tab:\'overview\',file:\'SKILL.md\'})"><div class="spread"><b>'+s.id+'</b>'+stateBadge(s.state)+'</div><p style="margin:6px 0 10px;color:var(--muted)">'+s.desc+'</p><div class="row" style="gap:6px"><span class="pill">v'+s.ver+'</span><span class="pill">&middot; '+s.team+'</span>'+(s.vis==='tenant_private'?'<span class="badge b-n">tenant private</span>':'')+'</div><div style="margin-top:8px">'+s.tags.map(t=>'<span class="chip">'+t+'</span>').join('')+'</div></div>').join('')+'</div>';
+  return crumbs([['Marketplace'],['Skills']])
+   +'<div class="spread"><div><h1>Skills library</h1><p class="sub">Find skills you can use. Press Search to run a query. Search text and filters are kept in the page address.</p></div>'+(can()?'<button class="btn primary" onclick="newDraft(\'form\');go(4)">+ Add a skill</button>':'')+'</div>'
+   +'<div class="row" style="margin-bottom:10px"><form class="row" style="flex:1;min-width:240px;gap:8px" onsubmit="S.q=document.getElementById(\'q\').value;render();return false"><input type="text" id="q" style="flex:1" placeholder="Search by name or description" value="'+esc(S.q)+'"><button class="btn primary" type="submit">Search</button></form>'
+   +'<span class="chip dash">Tag &#9662; (facet, planned)</span><span class="chip dash">Category &#9662; (facet, planned)</span></div>'
+   +'<div class="row pill" style="margin-bottom:12px">Demo state: '+['loaded','loading','empty','error','forbidden'].map(x=>'<button class="btn sm '+(S.lib===x?'primary':'')+'" onclick="S.lib=\''+x+'\';render()">'+x+'</button>').join('')+'</div>'
+   +(S.lib==='loaded'?'<div class="pill" style="margin-bottom:8px">'+list.length+' skills</div>':'')+res
+   +api([['searchSkills','Partial','GET /catalog/search?q=&facets=&sort=&cursor= (search runs on submit, no search-as-you-type; signed cursor)'],['listEntries','Ready','GET /entries?state=&owner=&cursor=&limit='],['listCategories / listLicenses','Ready','GET /categories, /licenses'],['Facets, filters, sort, signed cursor, richer hits (no license filter in the design)','To develop','/catalog/search']]);
+}
+
+/* ---------- 2 detail ---------- */
+function s2(){
+  const s=S.skill;const tabs=[['overview','Overview'],['files','Files'],['versions','Versions'],['history','History']];
+  let c='';
+  const ban=s.state==='deprecated'?'<div class="dev" style="margin-bottom:10px"><b>Deprecated.</b> Still available, but the owner recommends a newer skill. <span class="badge b-warn">notice</span></div>':(s.avail&&s.avail!=='available'?'<div class="dev" style="margin-bottom:10px"><b>Not available.</b> This version is held or suspended and cannot be downloaded (ADAPT-MKT-1011).</div>':'');
+  if(S.tab==='overview')c='<div class="split" style="grid-template-columns:1fr 280px"><div class="md card"><h4>'+s.id+'</h4><p>'+esc(s.desc)+'</p><h4>How it works</h4><ol><li>Read the input.</li><li>Extract the key points.</li><li>Produce the result using the template in <code>assets/</code>.</li></ol><h4>Example</h4><p><i>Input:</i> a 40-minute call transcript. <i>Output:</i> a one-page summary with owners and due dates.</p><div class="pill">SKILL.md rendered as sanitized Markdown</div></div>'
+    +'<div class="card"><h3>Details</h3><div class="kv"><div>Owner team</div><div>'+s.team+'</div><div>Version</div><div>'+s.ver+'</div><div>License</div><div>'+s.license+'</div><div>Category</div><div>'+s.cat+'</div><div>Visibility</div><div>'+s.vis+'</div><div>Availability</div><div>'+s.avail+'</div><div>Updated</div><div>'+s.upd+'</div></div><div style="margin-top:10px">'+s.tags.map(t=>'<span class="chip">'+t+'</span>').join('')+'</div></div></div>';
+  if(S.tab==='files')c='<div class="split"><div class="card tree"><h3>Files</h3>'+Object.keys(FILES).map(f=>'<div class="'+(S.file===f?'on':'')+'" onclick="S.file=\''+f+'\';render()">'+f+'</div>').join('')+'</div><div><h3>'+S.file+'</h3><pre>'+esc(FILES[S.file])+'</pre></div></div>';
+  if(S.tab==='versions')c='<table class="table"><tr><th>Version</th><th>State</th><th>Quality level</th><th>Submitted</th><th></th></tr>'
+    +[[s.ver,s.state,'Verified','12 Nov 2026'],['1.1.0','deprecated','Base','20 Sep 2026'],['1.0.0','retired','Base','02 Aug 2026']].map(v=>'<tr><td><b>'+v[0]+'</b></td><td>'+stateBadge(v[1])+'</td><td>'+v[2]+'</td><td>'+v[3]+'</td><td><button class="btn sm">Download</button></td></tr>').join('')+'</table>'
+    +'<div class="dev" style="margin-top:12px">Changelog view: needs a backend decision (the changelog is a file in the release bundle today).</div>';
+  if(S.tab==='history')c='<table class="table"><tr><th>When</th><th>Transition</th><th>From</th><th>To</th><th>By</th></tr>'
+    +[['12 Nov 2026','Activated','approved','active','A. Author'],['11 Nov 2026','Approved','evaluated','approved','Council reviewer'],['10 Nov 2026','Evaluation completed','proposed','evaluated','system'],['10 Nov 2026','Submitted','-','proposed','A. Author']].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td></tr>').join('')+'</table>';
+  return crumbs([['Marketplace'],['Skills',1],[s.id]])
+   +'<div class="spread"><div><h1>'+s.id+'</h1><div class="row">'+stateBadge(s.state)+'<span class="badge b-n">'+s.avail+'</span><span class="pill">Version</span><select style="width:auto"><option>'+s.ver+'</option><option>1.1.0</option><option>1.0.0</option></select></div></div>'
+   +'<div class="row"><button class="btn">&#8681; Download bundle</button>'+(can()?'<button class="btn primary" onclick="newDraft(\'package\');go(6)">Edit (new draft)</button>':'')+'</div></div>'
+   +'<div class="tabsx">'+tabs.map(t=>'<button class="'+(S.tab===t[0]?'on':'')+'" onclick="S.tab=\''+t[0]+'\';render()">'+t[1]+'</button>').join('')+'</div>'+ban+c
+   +api([['getEntry','Ready','GET /entries/{entry_id}'],['getVersion','Ready','GET /entries/{id}/versions/{v}'],['getMarketplaceVersionContent','Ready','GET .../versions/{v}/content'],['downloadMarketplaceFile / Bundle','Ready','GET .../versions/{v}/files, /bundle'],['listTransitions','Ready','GET .../versions/{v}/transitions'],['Consumer variants','Ready','GET /catalog/skills/{id}/content, /bundle, /files'],['Package, attestation, resolve (design)','Confirm','GET /catalog/skills/{id}/versions/{v}/package, /attestation, /resolve'],['Notices','Confirm','GET /me/notifications'],['Changelog','To develop','no endpoint']]);
+}
+
+/* ---------- 3 my skills ---------- */
+function s3(){
+  if(!can())return forbidden();
+  return crumbs([['Marketplace'],['Skills',1],['My skills']])+'<div class="spread"><div><h1>My skills</h1><p class="sub">Skills you submitted and where each one is in review. This page may belong to E5, to be confirmed.</p></div><button class="btn primary" onclick="newDraft(\'form\');go(4)">+ Add a skill</button></div>'
+   +'<table class="table"><tr><th>Skill</th><th>Latest version</th><th>State</th><th>Updated</th><th></th></tr>'+MY.map(m=>'<tr class="click" onclick="go(2,{skill:SKILLS[0]})"><td><b>'+m.id+'</b></td><td>'+m.ver+'</td><td>'+stateBadge(m.state)+'</td><td>'+m.upd+'</td><td><button class="btn sm" onclick="event.stopPropagation();newDraft(\'package\');go(6)">New version</button></td></tr>').join('')+'</table>'
+   +api([['listEntries','Ready','GET /entries?owner='],['Per-user filter','To develop','owner filter is the owner team, not the user']]);
+}
+
+/* ---------- 4 add ---------- */
+function s4(){
+  if(!can())return forbidden();
+  return crumbs([['Marketplace'],['Skills',1],['Add a skill']])+'<h1>Add a skill</h1><p class="sub">Start from a package you already have, or fill in a form. Both lead to the same 16 sections.</p>'
+   +'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:900px">'
+   +'<div class="card click" onclick="newDraft(\'package\');go(5)"><div style="font-size:30px">&#128230;</div><h2 style="margin-top:6px">Upload a package</h2><p class="sub">A zip or folder with SKILL.md. We read what we can and show what is missing.</p><span class="btn primary">Upload</span></div>'
+   +'<div class="card click" onclick="newDraft(\'form\');go(6)"><div style="font-size:30px">&#9998;</div><h2 style="margin-top:6px">Fill in a form</h2><p class="sub">Start with empty sections. Your name and email are filled in for you.</p><span class="btn primary">Start form</span></div>'
+   +'<div class="card" style="opacity:.55"><div style="font-size:30px">&#128279;</div><h2 style="margin-top:6px">Link a GitHub repository</h2><p class="sub">Coming with the GitHub epic (E6).</p><span class="btn" disabled>Not available yet</span></div></div>'
+   +'<div class="field" style="max-width:420px;margin-top:20px"><label class="l">New version of an existing skill (optional)</label><select><option>Create a new skill</option>'+MY.map(m=>'<option>'+m.id+'</option>').join('')+'</select><div class="hint">Only skills you have submitted before are listed.</div></div>'
+   +api([['createDraft (origin: form)','Ready','POST /drafts {origin, entry_id?} + Idempotency-Key'],['createDraft (multipart package)','Ready','POST /drafts, multipart']]);
+}
+
+/* ---------- 5 upload ---------- */
+function startUpload(){S.up='uploading';S.upPct=0;render();const t=setInterval(()=>{S.upPct+=20;if(S.upPct>=100){clearInterval(t);S.up='parsed';}render();},250);}
+function s5(){
+  if(!can())return forbidden();
+  let c;
+  if(S.up==='idle')c='<div class="drop" onclick="startUpload()"><div style="font-size:34px">&#8682;</div><h2 style="margin:8px 0">Drag a zip or folder here, or click to choose</h2><div class="hint">Up to 20 MB. Must contain SKILL.md. Checked again on the server.</div></div>';
+  else if(S.up==='uploading')c='<div class="card"><b>meeting-notes-summarizer.zip</b> <span class="pill">&middot; 48 KB</span><div class="bar" style="margin:10px 0"><i style="width:'+S.upPct+'%"></i></div><div class="pill">Uploading and reading the package&hellip; '+S.upPct+'%</div></div>';
+  else if(S.up==='error')c='<div class="banner bad"><div><b>This package cannot be used.</b> It contains an unsafe path (ADAPT-MKT-1001).</div></div><button class="btn" onclick="S.up=\'idle\';render()">Choose another package</button>';
+  else c='<div class="banner ok"><div><b>Package read.</b> We filled 12 of 16 sections. Review the report, then continue to the editor.</div></div>'
+    +'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="card"><h3>Parsed</h3>'+['identity','instructions','ownership','references','scripts','assets','level','skill_dependencies','deployment_targets','compatibility','connectors','trigger_examples'].map(x=>'<span class="chip">'+x+'</span>').join('')+'</div>'
+    +'<div class="card"><h3>Missing</h3><div style="line-height:1.9">licensing &rsaquo; license<br>authorship &rsaquo; ai_generated_level<br>data_handling &rsaquo; personal_data<br>data_handling &rsaquo; sends_data_externally<br>connectors &rsaquo; connectors</div></div>'
+    +'<div class="card"><h3>Could not be read</h3><div style="line-height:1.9">evals/cases.yaml<br><span class="pill">Not valid YAML. Re-enter in the editor.</span></div></div></div>'
+    +'<div class="row" style="margin-top:16px"><button class="btn primary" onclick="go(6)">Continue to editor</button><button class="btn" onclick="S.up=\'idle\';render()">Replace package</button></div>';
+  return crumbs([['Marketplace'],['Skills',1],['New skill'],['Upload']])+'<h1>Upload a package</h1>'+stepper(5)+c
+   +'<div class="pill" style="margin-top:12px">Demo: <button class="btn sm" onclick="S.up=\'error\';render()">show unsafe-archive error</button></div>'
+   +api([['createDraft (multipart)','Ready','POST /drafts, field package'],['putDraftPackage','Ready','PUT /drafts/{id}/package {package, on_conflict} + If-Match'],['getDraft (parse_report)','Ready','GET /drafts/{id}'],['Object storage (S3)','To develop','files kept in the database today']]);
+}
+
+/* ---------- 6 editor ---------- */
+function setVal(sec,k,v){S.vals[sec][k]=v;S.touched[sec]=true;S.saved='Saved just now';render();}
+function addTag(sec,k){const el=document.getElementById('in_'+sec+'_'+k);const v=el.value.trim();if(!v)return;const a=(S.vals[sec][k]||[]).slice();a.push(v);S.focus='in_'+sec+'_'+k;setVal(sec,k,a);}
+function delTag(sec,k,i){const a=(S.vals[sec][k]||[]).slice();a.splice(i,1);setVal(sec,k,a);}
+function toggleIn(a,o){return a.includes(o)?a.filter(x=>x!==o):a.concat([o]);}
+function jq(x){return JSON.stringify(x).replace(/"/g,'&quot;');}
+function confirmPerm(){const p=S.vals.scripts.perm;p.confirmed=!p.confirmed;S.touched.scripts=true;S.saved='Saved just now';render();}
+function fieldHtml(sec,f){
+  const k=f[0],label=f[1],type=f[2],opt=f[3],rows=f[4];const v=(S.vals[sec]||{})[k];let h='';
+  const set=(val)=>'setVal(\''+sec+'\',\''+k+'\','+val+')';
+  if(type==='text')h='<input type="text" value="'+esc(v||'')+'" onchange="'+set('this.value')+'">'+(opt?'<div class="hint">'+opt+'</div>':'');
+  if(type==='textarea')h='<textarea style="min-height:'+((rows||3)*22)+'px" onchange="'+set('this.value')+'">'+esc(v||'')+'</textarea>'+(opt?'<div class="hint">'+opt+'</div>':'');
+  if(type==='select')h='<select onchange="'+set('this.value')+'">'+opt.map(o=>'<option value="'+o+'" '+(o===(v||'')?'selected':'')+'>'+(o||'Choose...')+'</option>').join('')+'</select>';
+  if(type==='tags'){const a=v||[];h='<div>'+a.map((t,i)=>'<span class="chip">'+esc(t)+' <span class="x" onclick="delTag(\''+sec+'\',\''+k+'\','+i+')">&times;</span></span>').join('')+'</div><div class="row" style="margin-top:4px"><input type="text" id="in_'+sec+'_'+k+'" placeholder="Type and press Enter" style="max-width:260px" onkeydown="if(event.key===\'Enter\'){addTag(\''+sec+'\',\''+k+'\')}"><button class="btn sm" onclick="addTag(\''+sec+'\',\''+k+'\')">Add</button></div>';}
+  if(type==='toggle')h='<div class="sw"><div class="t '+(v===true?'on':'')+'" onclick="'+set(v===true?'false':'true')+'"></div><span>'+(v===true?'Yes':(v===false?'No':'Not answered'))+'</span></div>';
+  if(type==='radio')h=opt.map(o=>'<label style="display:block;margin:3px 0"><input type="radio" name="'+sec+k+'" '+(v===o?'checked':'')+' onchange="'+set('\''+o+'\'')+'"> '+o+(k==='requested_level'?(o==='base'?' &mdash; required declarations only':o==='verified'?' &mdash; adds compatibility, trigger examples and evals':' &mdash; highest assurance, review required'):'')+'</label>').join('');
+  if(type==='checks'){const a=v||[];h=opt.map(o=>'<label style="display:block;margin:3px 0"><input type="checkbox" '+(a.includes(o)?'checked':'')+' onchange="'+set('toggleIn('+jq(a)+',\''+o+'\')')+'"> '+o+'</label>').join('');}
+  if(type==='files'){const a=v||[];h=(a.length?a.map(x=>'<div class="finding" style="padding:6px 10px"><span style="font-family:Consolas,monospace;font-size:12px;flex:1">'+x+'</span><button class="btn sm" onclick="'+set(jq(a.filter(y=>y!==x)))+'">Remove</button></div>').join(''):'<div class="hint">No files yet.</div>')+'<button class="btn sm" onclick="'+set(jq(a.concat(['new-file-'+(a.length+1)+'.txt'])))+'">+ Add file</button>';}
+  if(type==='lines'){const a=v||[];h='<textarea placeholder="One per line" onchange="'+set('this.value.split(\'\\n\').filter(Boolean)')+'">'+esc(a.join('\n'))+'</textarea>';}
+  if(type==='perms'){const p=v||{net:false,fs:false,proc:false};const row=(l,d)=>'<label style="display:block;margin:4px 0"><input type="checkbox" '+(p.confirmed?'checked':'')+' disabled> '+l+' <span class="badge '+(d?'b-warn':'b-n')+'">'+(d?'detected':'not detected')+'</span></label>';
+    h=row('Network access',p.net)+row('File system access',p.fs)+row('Run other programs',p.proc)+'<div class="row" style="margin-top:6px"><button class="btn sm '+(p.confirmed?'':'primary')+'" onclick="confirmPerm()">'+(p.confirmed?'Confirmed (undo)':'Confirm permissions')+'</button><span class="hint">Derived from script analysis. Scripts never run in a draft.</span></div>';}
+  return '<div class="field"><label class="l">'+label+'</label>'+h+'</div>';
+}
+function autofill(){const v=S.vals;v.licensing.license='Apache-2.0';v.authorship.ai_generated_level='Assisted';v.data_handling.personal_data=false;v.data_handling.sends_data_externally=false;v.connectors.none=true;v.deployment_targets.targets=['ADAPT harness'];v.ownership.security_contact='security@example.com';if(v.scripts.perm)v.scripts.perm.confirmed=true;if(S.origin==='form'){v.identity={name:'my-new-skill',version:'0.1.0',category:'Productivity',tags:[],languages:[]};v.instructions={description:'Short description.',body:'# My skill'};}SECTIONS.forEach(s=>S.touched[s.id]=true);S.saved='Saved just now';render();}
+function s6(){
+  if(!can())return forbidden();
+  const sec=SECTIONS.find(x=>x.id===S.sec);const st=status(S.sec);
+  const nav=SECTIONS.map(s=>{const x=status(s.id);return '<div class="'+(s.id===S.sec?'on':'')+'" onclick="S.sec=\''+s.id+'\';render()"><span class="dot d-'+x+'"></span>'+s.label+'<small>'+(s.req?'Required ('+s.req+')':'')+'</small></div>';}).join('');
+  const F=findings().filter(f=>f.sec===S.sec);
+  let banners='';
+  if(S.ed==='conflict')banners='<div class="banner warn"><div><b>This draft changed since you loaded it (412).</b> Someone saved a newer version. <a style="cursor:pointer;color:var(--accent)" onclick="S.ed=\'normal\';render()">Reload and re-apply my edit</a></div></div>';
+  if(S.ed==='rate')banners='<div class="banner info"><div><b>Checks are paused for a moment (429).</b> Your edit is saved. Checks resume in 20 seconds. <a style="cursor:pointer;color:var(--accent)" onclick="S.ed=\'normal\';render()">Dismiss</a></div></div>';
+  return crumbs([['Marketplace'],['Skills',1],['Draft'],['Edit sections']])+'<div class="spread"><div><h1>Edit sections</h1><p class="sub">'+(S.origin==='package'?'Started from an uploaded package.':'Started from a form.')+' The 16 sections are the source of truth for the manifest.</p></div><div class="row"><span class="pill">'+(S.saved||'No changes yet')+'</span><button class="btn" onclick="go(10)">Save and close</button><button class="btn primary" onclick="go(7)">Run checks</button></div></div>'+stepper(6)+banners
+   +'<div class="split"><div class="snav">'+nav+'</div><div class="card">'
+   +'<div class="sec-head"><div><h2 style="margin:0">'+sec.label+'</h2><div class="row" style="margin-top:4px">'+stBadge(st)+'<span class="badge b-info">'+SRC[S.sec]+'</span>'+(sec.req?'<span class="badge b-n">Required at '+sec.req+(sec.req==='Verified'?' and above':'')+'</span>':'')+'</div></div><label class="row pill"><input type="checkbox" '+((S.vals[S.sec]||{}).__c?'checked':'')+' onchange="S.vals[S.sec].__c=this.checked;render()"> I confirm these values</label></div>'
+   +FIELDS[S.sec].map(f=>fieldHtml(S.sec,f)).join('')
+   +(F.length?'<div style="margin-top:8px">'+F.map(f=>'<div class="finding"><span class="badge '+(f.sev==='block'?'b-bad':f.sev==='warn'?'b-warn':'b-info')+'">'+f.sev+'</span><div><div class="t">'+f.t+'</div><div class="hint">'+f.d+'</div></div></div>').join('')+'</div>':'')
+   +'</div></div>'
+   +'<div class="pill" style="margin-top:12px">Demo: <button class="btn sm" onclick="S.ed=\'conflict\';render()">show edit conflict (412)</button> <button class="btn sm" onclick="S.ed=\'rate\';render()">show rate limit (429)</button> <button class="btn sm" onclick="autofill()">fill all required fields</button></div>'
+   +api([['getDraft / getDraftStatus','Ready','GET /drafts/{id}, /drafts/{id}/status'],['patchDraftSection','Ready','PATCH /drafts/{id}/sections/{section} {value, confirmed} + If-Match'],['putDraftFile / getMarketplaceDraftFile / deleteDraftFile','Ready','/drafts/{id}/files/{path}'],['listLicenses / listCategories / listDeploymentTargets','Ready','GET /licenses, /categories, /deployment-targets']]);
+}
+
+/* ---------- 7 preflight ---------- */
+function runPf(){S.checked=true;S.pf='running';render();setTimeout(()=>{S.pf='done';render();},1600);}
+function s7(){
+  if(!can())return forbidden();
+  const F=findings();const b=F.filter(f=>f.sev==='block').length,w=F.filter(f=>f.sev==='warn').length,i=F.filter(f=>f.sev==='info').length;
+  let c;
+  if(S.pf==='idle')c='<div class="card empty"><div class="big">&#9989;</div><h2>Check your draft</h2><p>Run the fast checks. Nothing is submitted, and results are advisory.</p><button class="btn primary" onclick="runPf()">Run checks</button><div class="hint" style="margin-top:8px">Fast tier only. The instant tier is not available yet.</div></div>';
+  else if(S.pf==='running')c='<div class="card"><b>Checking&hellip;</b><div class="bar" style="margin:10px 0"><i style="width:60%"></i></div><div class="pill">Results arrive as they finish (live event stream).</div></div>';
+  else c='<div class="row" style="margin-bottom:10px"><span class="badge b-bad">'+b+' blocking</span><span class="badge b-warn">'+w+' warnings</span><span class="badge b-info">'+i+' notes</span><button class="btn sm" onclick="runPf()">Run again</button></div>'
+    +(F.length?F.map(f=>'<div class="finding"><span class="badge '+(f.sev==='block'?'b-bad':f.sev==='warn'?'b-warn':'b-info')+'">'+f.sev+'</span><div style="flex:1"><div class="t">'+f.t+'</div><div class="hint">'+f.d+'</div></div><button class="btn sm" onclick="S.sec=\''+f.sec+'\';go(6)">Go to '+f.sec+'</button></div>').join(''):'<div class="banner ok"><div><b>No problems found.</b> You can continue to the preview.</div></div>')
+    +'<div class="row" style="margin-top:12px"><button class="btn primary" onclick="go(8)">Continue to preview</button></div>';
+  return crumbs([['Marketplace'],['Skills',1],['Draft'],['Checks']])+'<h1>Preflight results</h1>'+stepper(7)+c
+   +'<h2>Similar skills and dependencies</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="dev"><b>Similar skills (DUP-01 to DUP-04)</b><br>Shown as findings in the fast tier: 0.90+ blocks, 0.75 to 0.90 warns, 0.50 to 0.75 is a tip.<br><span class="badge b-bad">To develop</span></div><div class="dev"><b>Dependency and connector checks (DEP-01 to DEP-08)</b><br>Shown as findings; unknown connectors or dependency ranges block submit (ADAPT-MKT-1004).<br><span class="badge b-bad">To develop</span></div><div class="dev"><b>AI suggestions</b><br>Suggested rewrites you can accept or reject.<br><span class="badge b-info">Confirm</span></div></div>'
+   +api([['createPreflight','Partial','POST /drafts/{id}/preflights {tier, scope[], field_hash} (fast tier only)'],['streamDraftEvents','Ready','GET /drafts/{id}/events (server-sent events)'],['getEvaluation / listFindings / listEvaluationResults','Ready','GET /evaluations/{id}, /findings, /results'],['DUP and DEP findings (returned by preflight, not separate APIs)','To develop','not built'],['createSuggestion / accept / reject','Confirm','POST /drafts/{id}/suggestions, /findings/{fid}/accept|reject']]);
+}
+
+/* ---------- 8 preview ---------- */
+function yaml(){const v=S.vals;return 'skill:\n  name: '+(v.identity.name||'')+'\n  version: '+(v.identity.version||'')+'\n  category: '+(v.identity.category||'')+'\n  tags: ['+(v.identity.tags||[]).join(', ')+']\nowner:\n  name: '+(v.ownership.owner||'')+'\n  team: '+(v.ownership.team||'')+'\nlicense:\n  spdx: '+(v.licensing.license||'')+'\nauthorship:\n  ai_generated: '+(v.authorship.ai_generated_level||'')+'\ndata_handling:\n  reads_personal_data: '+v.data_handling.personal_data+'\n  sends_data_externally: '+v.data_handling.sends_data_externally+'\nsupported_deployment_targets: ['+(v.deployment_targets.targets||[]).join(', ')+']\nvisibility: '+(v.deployment_targets.visibility||'public')+'\nrequested_level: '+lvl()+'\n# generated from the sections, never edited by hand';}
+function s8(){
+  if(!can())return forbidden();
+  const t=S.ptab;let c='';
+  if(t==='rendered')c='<div class="md card"><h4>'+esc(S.vals.identity.name||'(no name)')+' <span class="pill">v'+esc(S.vals.identity.version||'0.0.0')+'</span></h4><p>'+esc(S.vals.instructions.description||'')+'</p><pre>'+esc(S.vals.instructions.body||'')+'</pre><div class="pill" style="margin-top:8px">Sanitized Markdown, as consumers will see it.</div></div>';
+  if(t==='manifest')c='<pre>'+esc(yaml())+'</pre>';
+  if(t==='files')c='<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="card"><h3>Package files</h3><div style="font-family:Consolas,monospace;font-size:12px;line-height:1.9">SKILL.md<br>'+[].concat(S.vals.references.files||[],S.vals.scripts.files||[],S.vals.assets.files||[]).join('<br>')+'</div></div><div class="card"><h3>Sidecar files (generated)</h3><div style="font-family:Consolas,monospace;font-size:12px;line-height:1.9">adapt-skill.yml<br>LICENSE<br>CHANGELOG.md<br>permissions.yml</div></div></div><div class="pill" style="margin-top:8px">Content hash: 9f2c41a7e0b3... (sample; the final hash is fixed at submit)</div>';
+  if(t==='card')c='<div class="dev"><b>Registry card</b><br>The JSON card that describes this skill in the marketplace. It needs the card schema to be agreed first.<br><span class="badge b-bad">To develop</span></div>';
+  return crumbs([['Marketplace'],['Skills',1],['Draft'],['Preview']])+'<h1>Preview</h1>'+stepper(8)
+   +'<div class="tabsx" style="margin-top:0">'+[['rendered','Skill'],['manifest','Manifest (adapt-skill.yml)'],['files','Files'],['card','Registry card']].map(x=>'<button class="'+(t===x[0]?'on':'')+'" onclick="S.ptab=\''+x[0]+'\';render()">'+x[1]+'</button>').join('')+'</div>'+c
+   +'<div class="row" style="margin-top:14px"><button class="btn" onclick="go(6)">Back to edit</button><button class="btn primary" onclick="go(9)">Continue to submit</button></div>'
+   +api([['getDraftManifest','Ready','GET /drafts/{id}/manifest'],['getDraftBundle','Ready','GET /drafts/{id}/bundle'],['Registry card','To develop','no endpoint']]);
+}
+
+/* ---------- 9 submit ---------- */
+function submitIt(){const F=findings().filter(f=>f.sev==='block');S.sub=F.length?'fail':'done';render();}
+function s9(){
+  if(!can())return forbidden();
+  const F=findings().filter(f=>f.sev==='block');let c;
+  if(S.sub==='done')c='<div class="banner ok"><div><b>Submitted.</b> Your skill is now being evaluated.</div></div><div class="card"><div class="kv"><div>Skill</div><div>'+esc(S.vals.identity.name||'my-new-skill')+'</div><div>Version</div><div>'+esc(S.vals.identity.version||'0.1.0')+'</div><div>State</div><div>'+stateBadge('proposed')+'</div><div>Evaluation id</div><div>ev_3c91a07b (sample)</div><div>Content hash</div><div>9f2c41a7e0b3... (sample)</div></div></div><div class="row" style="margin-top:12px"><button class="btn primary" onclick="S.sub=\'idle\';go(3)">View in My skills</button></div>';
+  else c=(S.sub==='fail'?'<div class="banner bad"><div><b>Submission did not pass the intake rules (ADAPT-MKT-1004).</b> Nothing was stored. Fix these and submit again.<ul style="margin:6px 0 0">'+F.map(f=>'<li><a style="cursor:pointer;color:var(--accent)" onclick="S.sec=\''+f.sec+'\';go(6)">'+f.sec+'</a>: '+f.t+'</li>').join('')+'</ul></div></div>':'')
+     +'<div class="card"><h3>Summary</h3><div class="kv"><div>Skill</div><div>'+esc(S.vals.identity.name||'(no name yet)')+'</div><div>Version</div><div>'+esc(S.vals.identity.version||'(none)')+'</div><div>Owner team</div><div>'+esc(S.vals.ownership.team||'(none)')+'</div><div>Visibility</div><div>'+esc(S.vals.deployment_targets.visibility||'public')+'</div><div>Sections ready</div><div>'+SECTIONS.filter(s=>{const x=status(s.id);return x==='ok'||x==='warn';}).length+' of 16</div></div></div>'
+     +'<div class="field" style="margin-top:14px;max-width:320px"><label class="l">Requested level</label><select onchange="S.vals.level.requested_level=this.value;render()">'+['base','verified','certified'].map(x=>'<option '+(lvl()===x?'selected':'')+'>'+x+'</option>').join('')+'</select><div class="hint">Verified and above also need compatibility, trigger examples and evals.</div></div>'
+     +(F.length&&S.sub==='idle'?'<div class="banner warn"><div>'+F.length+' blocking issue(s) remain. You can still try, and the server will list them.</div></div>':'')
+     +'<label class="row"><input type="checkbox"> I confirm the declarations (license, data handling, authorship) are accurate.</label>'
+     +'<div class="row" style="margin-top:12px"><button class="btn" onclick="go(8)">Back</button><button class="btn primary" onclick="submitIt()">Submit for evaluation</button></div>';
+  return crumbs([['Marketplace'],['Skills',1],['Draft'],['Submit']])+'<h1>Submit</h1>'+stepper(9)+c
+   +api([['submitDraft','Ready','POST /drafts/{id}/submit {requested_level} + Idempotency-Key + If-Match -> 201 SubmitResult'],['Rule failure','Ready','422 ADAPT-MKT-1004 with invalid_params']]);
+}
+
+/* ---------- 10 drafts ---------- */
+function s10(){
+  if(!can())return forbidden();
+  return crumbs([['Marketplace'],['Skills',1],['My drafts']])+'<div class="spread"><div><h1>My drafts</h1><p class="sub">Unfinished skills. Drafts are removed after 90 days without edits.</p></div><button class="btn primary" onclick="newDraft(\'form\');go(4)">+ Add a skill</button></div>'
+   +(S.drafts.length?'<table class="table"><tr><th>Draft</th><th>Started from</th><th>Completeness</th><th>Last edited</th><th></th></tr>'+S.drafts.map(d=>'<tr><td><b>'+d.name+'</b></td><td>'+d.origin+'</td><td style="width:200px"><div class="bar"><i style="width:'+d.pct+'%"></i></div><div class="pill">'+d.pct+'%</div></td><td>'+d.upd+'</td><td><div class="row"><button class="btn sm primary" onclick="newDraft(\''+d.origin+'\');go(6)">Resume</button><button class="btn sm danger" onclick="S.dlg=S.drafts.find(x=>x.id===\''+d.id+'\');render()">Delete</button></div></td></tr>').join('')+'</table>'
+     :'<div class="empty"><div class="big">&#128196;</div><h2>No drafts</h2><p>Start a new skill to see it here.</p><button class="btn primary" onclick="newDraft(\'form\');go(4)">Add a skill</button></div>')
+   +'<div class="banner info" style="margin-top:14px"><div>This is separate from the existing "Drafts" page, which lists playground chat sessions.</div></div>'
+   +api([['listDrafts','Ready','GET /drafts (cursor paging)'],['deleteDraft','Ready','DELETE /drafts/{id} -> 204']]);
+}
+render();
+</script>
+</body>
+</html>

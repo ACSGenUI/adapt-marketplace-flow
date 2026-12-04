@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP, connectors and plugins (mockup)</title>
+<style>
+:root{
+  --bg:#f4f5f7; --surface:#fff; --line:#dcdfe4; --line2:#eceef1; --text:#1f2328; --muted:#606873;
+  --accent:#2c6ee5; --accent-bg:#e8f0fd; --navy:#14233b;
+  --ok:#1b7f4a; --ok-bg:#e3f4e8; --warn:#a15c00; --warn-bg:#fff3dc; --bad:#b3261e; --bad-bg:#fbe4e4; --info:#3b5b8a; --info-bg:#e4eef8;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;color:var(--text);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+.mock{background:var(--navy);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.mock b{font-size:13px;letter-spacing:.2px}
+.mock .tabs{display:flex;flex-wrap:wrap;gap:4px}
+.mock .tabs button{background:#243a5c;border:0;color:#cfe0ff;border-radius:6px;padding:5px 9px;font-size:12px;cursor:pointer}
+.mock .tabs button.on{background:#fff;color:var(--navy);font-weight:600}
+.mock label{font-size:12px;color:#cfe0ff;display:flex;gap:6px;align-items:center}
+.mock select{background:#243a5c;border:0;color:#fff;border-radius:6px;padding:4px 6px;font-size:12px}
+.app{max-width:1240px;margin:16px auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.top{display:flex;align-items:center;gap:22px;padding:10px 18px;border-bottom:1px solid var(--line);background:#fff}
+.logo{font-weight:700;color:#d31f1f;letter-spacing:.3px}
+.top nav{display:flex;gap:16px;flex:1}
+.top nav span{color:var(--muted);padding:6px 2px;cursor:default}
+.top nav span.on{color:var(--text);font-weight:600;border-bottom:2px solid var(--accent)}
+.who{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.av{width:28px;height:28px;border-radius:50%;background:var(--accent-bg);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:12px}
+.main{padding:20px 24px 28px;min-height:520px;background:#fff}
+.crumbs{font-size:12px;color:var(--muted);margin-bottom:6px}
+.crumbs a{color:var(--accent);cursor:pointer;text-decoration:none}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:16px;margin:18px 0 8px}
+h3{font-size:12px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.sub{color:var(--muted);margin:0 0 16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:18px;padding:6px 14px;cursor:pointer;font-weight:600;font-size:13px}
+.btn:hover{background:#f1f3f6}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#1f5dc8}
+.btn.danger{color:var(--bad);border-color:#e7b4b0}
+.btn.sm{padding:3px 10px;font-size:12px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+input[type=text],select,textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+.field{margin-bottom:12px}
+.field label.l{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+.hint{font-size:12px;color:var(--muted);margin-top:3px}
+.chip{display:inline-flex;gap:6px;align-items:center;background:#eef1f5;border-radius:12px;padding:2px 9px;font-size:12px;margin:2px 4px 2px 0}
+.chip.dash{background:#fff;border:1px dashed #b5bcc6;color:var(--muted)}
+.chip .x{cursor:pointer;color:var(--muted)}
+.badge{display:inline-block;border-radius:4px;padding:1px 7px;font-size:11px;font-weight:600}
+.b-ok{background:var(--ok-bg);color:var(--ok)} .b-warn{background:var(--warn-bg);color:var(--warn)} .b-bad{background:var(--bad-bg);color:var(--bad)} .b-info{background:var(--info-bg);color:var(--info)} .b-n{background:#eceef1;color:#4a525c}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+.card.click{cursor:pointer} .card.click:hover{border-color:var(--accent);box-shadow:0 1px 6px rgba(44,110,229,.15)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.table{width:100%;border-collapse:collapse}
+.table th{text-align:left;font-size:12px;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+.table td{padding:10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.table tr.click:hover{background:#f7f9fc;cursor:pointer}
+.tabsx{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:14px 0}
+.tabsx button{border:0;background:none;padding:8px 14px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;font-weight:600}
+.tabsx button.on{color:var(--text);border-bottom-color:var(--accent)}
+.banner{border-radius:8px;padding:10px 12px;margin:10px 0;display:flex;gap:10px;align-items:flex-start}
+.banner.bad{background:var(--bad-bg);color:#6e1712} .banner.warn{background:var(--warn-bg);color:#5c3600} .banner.info{background:var(--info-bg);color:#22405f} .banner.ok{background:var(--ok-bg);color:#0f4d2c}
+.skel{background:linear-gradient(90deg,#eceef1,#f6f7f9,#eceef1);border-radius:8px;height:110px}
+.empty{text-align:center;padding:40px 10px;color:var(--muted)}
+.empty .big{font-size:34px}
+.tree div{padding:4px 8px;border-radius:5px;cursor:pointer;font-family:Consolas,Menlo,monospace;font-size:12px}
+.tree div:hover{background:#f1f3f6} .tree div.on{background:var(--accent-bg);color:var(--accent)}
+pre{background:#101722;color:#d6e2f5;border-radius:8px;padding:12px;overflow:auto;font-size:12px;margin:0;line-height:1.5;white-space:pre-wrap}
+.md h4{margin:10px 0 4px;font-size:15px} .md p,.md li{line-height:1.5}
+.steps{display:flex;gap:6px;margin:6px 0 18px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:16px;background:#eef1f5;color:var(--muted);cursor:pointer;font-weight:600;font-size:12px}
+.step .n{width:18px;height:18px;border-radius:50%;background:#cfd5dd;color:#fff;display:grid;place-items:center;font-size:11px}
+.step.on{background:var(--accent-bg);color:var(--accent)} .step.on .n{background:var(--accent)}
+.step.done .n{background:var(--ok)}
+.drop{border:2px dashed #b5c5e6;border-radius:12px;background:#f7f9fe;padding:44px 20px;text-align:center;cursor:pointer}
+.drop:hover{background:#eef3fd}
+.bar{height:8px;background:#eceef1;border-radius:4px;overflow:hidden} .bar i{display:block;height:100%;background:var(--accent)}
+.split{display:grid;grid-template-columns:270px 1fr;gap:18px}
+.snav{border:1px solid var(--line);border-radius:10px;overflow:hidden;align-self:start}
+.snav div{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line2);cursor:pointer;font-size:13px}
+.snav div:last-child{border-bottom:0} .snav div:hover{background:#f7f9fc} .snav div.on{background:var(--accent-bg);font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.d-ok{background:#2d9d5c}.d-warn{background:#e0952a}.d-block{background:#d64545}.d-nc{background:#c3c9d1}
+.snav small{margin-left:auto;color:var(--muted);font-size:10px;text-align:right;font-weight:400}
+.sec-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap}
+.finding{display:flex;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;align-items:flex-start}
+.finding .t{font-weight:600}
+.dev{border:1px dashed #b5bcc6;border-radius:10px;padding:12px;color:var(--muted);background:#fafbfc}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:6px 12px;font-size:13px}
+.kv div:nth-child(odd){color:var(--muted)}
+.api{margin-top:26px;border-top:2px dashed var(--line);padding-top:12px}
+.api .a{display:flex;gap:10px;align-items:center;padding:3px 0;font-size:12px;flex-wrap:wrap}
+.api code{background:#eef1f5;border-radius:4px;padding:1px 6px;font-size:11px}
+.dlg{position:fixed;inset:0;background:rgba(20,35,59,.45);display:grid;place-items:center;z-index:9}
+.dlg .box{background:#fff;border-radius:12px;padding:20px;max-width:420px}
+.pill{font-size:11px;color:var(--muted)}
+.sw{display:flex;gap:8px;align-items:center}
+.sw .t{width:34px;height:20px;border-radius:10px;background:#c3c9d1;position:relative;cursor:pointer}
+.sw .t::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+.sw .t.on{background:var(--accent)} .sw .t.on::after{left:16px}
+@media (max-width:820px){.split{grid-template-columns:1fr}.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* ---------- sample data (fictional) ---------- */
+const MCPS=[
+ {id:'transcript-store',desc:'Reads meeting transcripts and recordings metadata from the team store.',team:'Consulting Delivery',ver:'1.2.0',lvl:'verified',tr:'stdio',cmd:'npx transcript-store-mcp',conn:true,vis:'tenant',tools:[['list_transcripts','List transcripts for a date range.'],['get_transcript','Return the text of one transcript.'],['search_transcripts','Find transcripts by words.'],['get_attendees','List attendees of a meeting.'],['get_action_items','Return action items found in a transcript.'],['export_summary','Write a summary file to the shared drive.']],used:['meeting-notes-summarizer']},
+ {id:'sql-inspector',desc:'Describes tables and explains query plans for approved databases.',team:'Data Engineering',ver:'0.9.1',lvl:'base',tr:'sse',cmd:'https://sql-inspector.example.com/sse',conn:true,vis:'tenant',tools:[['describe_table','Columns and types of a table.'],['explain_query','Return the query plan.'],['sample_rows','Return up to 20 rows.'],['list_schemas','List schemas.']],used:['sql-query-explainer']},
+ {id:'ticket-tracker',desc:'Search and read tickets from the work tracker.',team:'Platform Engineering',ver:'2.0.0',lvl:'verified',tr:'sse',cmd:'https://tickets.example.com/sse',conn:false,vis:'tenant',tools:[['search_tickets','Search by text and status.'],['get_ticket','Read one ticket.'],['list_sprints','List sprints.'],['get_comments','Read comments on a ticket.'],['link_tickets','Link two tickets.'],['create_ticket','Create a ticket.'],['update_ticket','Change fields on a ticket.'],['add_comment','Add a comment.'],['close_ticket','Close a ticket.']],used:['release-notes-writer','workfront-review-intelligence']},
+ {id:'file-reader',desc:'Reads text files from an approved folder.',team:'Platform Engineering',ver:'1.0.0',lvl:'base',tr:'stdio',cmd:'file-reader-mcp --root /data/shared',conn:true,vis:'workspace',tools:[['read_file','Read a text file.'],['list_dir','List a folder.'],['stat','File size and date.']],used:[]}
+];
+const CONNS=[
+ {id:'calendar',desc:'Reads meetings from the calendar service.',team:'IT Services',ver:'1.1.0',lvl:'verified',kind:'oauth',en:true,cfg:[['scope','calendar.read'],['client secret','stored in the vault'],['token','issued per user at first use']],targets:['dev','staging','production'],used:['meeting-notes-summarizer'],ext:true},
+ {id:'github',desc:'Reads pull requests and releases.',team:'Platform Engineering',ver:'1.3.0',lvl:'verified',kind:'token',en:true,cfg:[['host','github.com'],['access token','stored in the vault']],targets:['dev','staging'],used:['release-notes-writer'],ext:true},
+ {id:'warehouse-db',desc:'Read-only access to the analytics warehouse.',team:'Data Engineering',ver:'0.8.0',lvl:'base',kind:'database',en:false,cfg:[['host','warehouse.example.internal'],['user','readonly'],['password','stored in the vault']],targets:['dev'],used:['sql-query-explainer'],ext:false},
+ {id:'crm',desc:'Looks up accounts and contacts.',team:'Customer Solutions',ver:'2.2.0',lvl:'verified',kind:'oauth',en:true,cfg:[['scope','accounts.read'],['client secret','stored in the vault']],targets:['staging','production'],used:['workfront-review-intelligence'],ext:true}
+];
+const PLUGS=[
+ {id:'meeting-toolkit',desc:'Everything needed to summarize meetings: skills, transcript access and the calendar.',team:'Consulting Delivery',ver:'1.0.0',lvl:'verified',skills:['meeting-notes-summarizer','release-notes-writer'],mcps:['transcript-store'],conns:['calendar']},
+ {id:'data-analyst-pack',desc:'Explain queries and read invoices, with database inspection tools.',team:'Data Engineering',ver:'0.5.0',lvl:'base',skills:['sql-query-explainer'],mcps:['sql-inspector'],conns:['warehouse-db']},
+ {id:'release-helper',desc:'Draft release notes from pull requests and tickets.',team:'Platform Engineering',ver:'1.2.0',lvl:'verified',skills:['release-notes-writer'],mcps:['ticket-tracker'],conns:['github']}
+];
+const SKILLS=['meeting-notes-summarizer','workfront-review-intelligence','sql-query-explainer','release-notes-writer','accessibility-audit','brand-voice-checker'];
+const REQ={
+ 'meeting-notes-summarizer':[['connector','calendar'],['mcp','transcript-store']],
+ 'workfront-review-intelligence':[['connector','crm'],['mcp','ticket-tracker']],
+ 'sql-query-explainer':[['mcp','sql-inspector'],['connector','warehouse-db']],
+ 'release-notes-writer':[['connector','github'],['mcp','ticket-tracker']],
+ 'accessibility-audit':[],'brand-voice-checker':[]
+};
+const TARGETS=['dev','staging','production'];
+
+/* ---------- state ---------- */
+const NAMES=['Catalog','MCP server detail','Connector detail','Plugin detail','Add to marketplace','Check results','Connections','Skill requirements','Connector registry'];
+const S={screen:1,role:'author',notes:true,kind:'mcp',sel:null,q:'',tab:'overview',
+ mcps:MCPS.map(m=>Object.assign({},m)),conns:CONNS.map(c=>Object.assign({},c,{targets:c.targets.slice()})),plugs:PLUGS,
+ add:{kind:'mcp',name:'',desc:'',tr:'stdio',cmd:'',ckind:'oauth',secret:'',picked:{skills:[],mcps:[],conns:[]},err:'',tested:false},
+ chk:'failed',inst:{},sess:{},dlgTools:null,dlgAdd:false,reqSkill:'meeting-notes-summarizer',matrix:null,flash:''};
+S.matrix={};CONNS.forEach(c=>{S.matrix[c.id]=c.targets.slice();});
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function isAdmin(){return S.role==='admin';}
+function canAdd(){return S.role==='author'||S.role==='admin';}
+function forbidden(w){return '<div class="empty"><div class="big">&#128274;</div><h2>You do not have access</h2><p>'+w+' The API answers 403, and the UI shows this page instead of an error.</p></div>';}
+function api(items){
+  if(!S.notes)return '';
+  const c={Ready:'b-ok',Partial:'b-warn','To develop':'b-bad',Confirm:'b-info',Design:'b-info'};
+  return '<div class="api"><h3>Backend APIs behind this screen</h3>'+items.map(i=>'<div class="a"><span class="badge '+c[i[1]]+'" style="min-width:78px;text-align:center">'+i[1]+'</span><b>'+i[0]+'</b><code>'+i[2]+'</code></div>').join('')+'<div class="pill" style="margin-top:6px">Ready = exists in the repo. Partial = exists with gaps. Confirm = needs an answer from the backend team. To develop = not found.</div></div>';
+}
+function crumbs(a){return '<div class="crumbs">'+a.join(' &rsaquo; ')+'</div>';}
+function lvlB(l){return '<span class="badge '+(l==='verified'?'b-ok':'b-info')+'">'+l+'</span>';}
+function go(n,x){S.screen=n;if(x)Object.assign(S,x);window.scrollTo(0,0);render();}
+function openSkill(id){try{parent.postMessage({src:'c',type:'open',app:'a',screen:2,skill:id},'*')}catch(e){}}
+function openOther(app,screen){try{parent.postMessage({src:'c',type:'open',app:app,screen:screen},'*')}catch(e){}}
+function findItem(k,id){return (k==='mcp'?S.mcps:k==='connector'?S.conns:S.plugs).find(x=>x.id===id);}
+function statusOf(kind,id){
+  if(kind==='mcp'){const m=S.mcps.find(x=>x.id===id);return !m?['b-bad','not in catalog']:(m.conn?['b-ok','connected']:['b-warn','not connected']);}
+  if(kind==='connector'){const c=S.conns.find(x=>x.id===id);return !c?['b-bad','not in catalog']:(!c.en?['b-warn','disabled']:['b-ok','enabled']);}
+  return ['b-n',''];
+}
+function render(){
+  const fns=[c1,c2,c3,c4,c5,c6,c7,c8,c9];
+  document.getElementById('root').innerHTML=
+   '<div class="mock"><b>MCP, connectors and plugins (mockup, sample data)</b><div class="tabs">'+NAMES.map((n,i)=>'<button class="'+(S.screen===i+1?'on':'')+'" onclick="go('+(i+1)+')">'+(i+1)+' '+n+'</button>').join('')+'</div>'
+   +'<label><input type="checkbox" '+(S.notes?'checked':'')+' onchange="S.notes=this.checked;render()"> API notes</label>'
+   +'<label>View as <select onchange="S.role=this.value;render()">'+[['author','Author'],['reader','Reader'],['reviewer','Reviewer'],['security','Security reviewer'],['admin','Admin']].map(o=>'<option value="'+o[0]+'" '+(S.role===o[0]?'selected':'')+'>'+o[1]+'</option>').join('')+'</select></label></div>'
+   +'<div class="app"><div class="top"><span class="logo">ADAPT</span><nav><span>Playground</span><span>Library</span><span class="on">Connections</span><span>Marketplace</span><span>Manage</span></nav><div class="who"><span>tenant: internal</span><div class="av">AA</div></div></div><div class="main">'+(S.flash?'<div class="banner ok"><div>'+esc(S.flash)+'</div></div>':'')+fns[S.screen-1]()+'</div></div>'
+   +(S.dlgTools?toolsDlg():'')+(S.dlgAdd?addDlg():'');
+  S.flash='';
+}
+
+/* ---------- 1 catalog ---------- */
+function s1list(){
+  const q=S.q.toLowerCase();
+  const src=S.kind==='mcp'?S.mcps:S.kind==='connector'?S.conns:S.plugs;
+  return src.filter(x=>!q||(x.id+x.desc).toLowerCase().includes(q));
+}
+function c1(){
+  const list=s1list();
+  const tab=(k,l,n)=>'<button class="'+(S.kind===k?'on':'')+'" onclick="S.kind=\''+k+'\';S.q=\'\';render()">'+l+' <span class="pill">'+n+'</span></button>';
+  const det=S.kind==='mcp'?2:S.kind==='connector'?3:4;
+  const card=x=>{
+    let meta='';
+    if(S.kind==='mcp')meta='<span class="pill">'+x.tr+' &middot; '+x.tools.length+' tools</span> '+(x.conn?'<span class="badge b-ok">connected</span>':'<span class="badge b-warn">not connected</span>');
+    if(S.kind==='connector')meta='<span class="pill">'+x.kind+'</span> '+(x.en?'<span class="badge b-ok">enabled</span>':'<span class="badge b-warn">disabled</span>');
+    if(S.kind==='plugin')meta='<span class="pill">'+x.skills.length+' skills &middot; '+x.mcps.length+' MCP &middot; '+x.conns.length+' connectors</span>';
+    return '<div class="card click" onclick="go('+det+',{sel:\''+x.id+'\',tab:\'overview\'})"><div class="spread"><b>'+x.id+'</b>'+lvlB(x.lvl)+'</div><p style="margin:6px 0 10px;color:var(--muted)">'+x.desc+'</p><div class="row" style="gap:8px"><span class="pill">v'+x.ver+' &middot; '+x.team+'</span></div><div style="margin-top:8px">'+meta+'</div></div>';
+  };
+  return crumbs(['Marketplace','MCP, connectors and plugins'])+'<div class="spread"><div><h1>Catalog</h1><p class="sub">Servers, connectors and plugin bundles that skills can use.</p></div>'+(canAdd()?'<button class="btn primary" onclick="S.add.kind=S.kind;S.add.tested=false;S.add.err=\'\';go(5)">+ Add to marketplace</button>':'')+'</div>'
+   +'<div class="tabsx">'+tab('mcp','MCP servers',S.mcps.length)+tab('connector','Connectors',S.conns.length)+tab('plugin','Plugins',S.plugs.length)+'</div>'
+   +'<form class="row" style="margin-bottom:12px;max-width:520px" onsubmit="S.q=document.getElementById(\'q\').value;render();return false"><input type="text" id="q" style="flex:1" placeholder="Search by name or description" value="'+esc(S.q)+'"><button class="btn primary" type="submit">Search</button></form>'
+   +(list.length?'<div class="grid">'+list.map(card).join('')+'</div>':'<div class="empty"><div class="big">&#128269;</div><h2>Nothing matches</h2><button class="btn" onclick="S.q=\'\';render()">Clear search</button></div>')
+   +api([['List connectors','Ready','GET /api/v1/harness/connectors'],['List MCP servers','Partial','harness only; the backend does not proxy it yet'],['Catalog cards for mcp_server, connector, plugin kinds','Confirm','platform /catalog; marketplace contract covers skills only'],['Plugin kind and bundle manifest','To develop','no plugin model found in the repo'],['Search on submit, no search-as-you-type','Design','same rule as skills /catalog/search']]);
+}
+
+/* ---------- 2 mcp detail ---------- */
+function attach(kind,id){S.sess[kind+id]=true;S.flash='Attached to your current playground session.';render();}
+function c2(){
+  const m=findItem('mcp',S.sel)||S.mcps[0];
+  const tabs=[['overview','Overview'],['tools','Tools ('+m.tools.length+')'],['used','Used by skills ('+m.used.length+')']];
+  let c='';
+  if(S.tab==='overview')c='<div class="split" style="grid-template-columns:1fr 300px"><div class="card"><h3>About</h3><p>'+m.desc+'</p><div class="kv"><div>Owner team</div><div>'+m.team+'</div><div>Version</div><div>'+m.ver+'</div><div>Quality level</div><div>'+m.lvl+'</div><div>Visibility</div><div>'+m.vis+'</div></div></div><div class="card"><h3>How it runs</h3><div class="kv"><div>Transport</div><div>'+m.tr+'</div><div>'+(m.tr==='stdio'?'Command':'Address')+'</div><div style="font-family:Consolas,monospace;font-size:12px">'+esc(m.cmd)+'</div><div>Status</div><div>'+(m.conn?'<span class="badge b-ok">connected</span>':'<span class="badge b-warn">not connected</span>')+'</div></div><div class="pill" style="margin-top:8px">Secrets are never shown. Environment values come from the vault.</div></div></div>';
+  if(S.tab==='tools')c='<table class="table"><tr><th>Tool</th><th>What it does</th><th></th></tr>'+m.tools.map(t=>'<tr><td><b style="font-family:Consolas,monospace;font-size:12px">'+t[0]+'</b></td><td>'+t[1]+'</td><td><span class="pill">input schema</span></td></tr>').join('')+'</table>';
+  if(S.tab==='used')c=m.used.length?'<table class="table"><tr><th>Skill</th><th></th></tr>'+m.used.map(s=>'<tr><td><b>'+s+'</b></td><td><button class="btn sm" onclick="openSkill(\''+s+'\')">Open skill</button></td></tr>').join('')+'</table>':'<div class="empty">No skill declares this server yet.</div>';
+  const at=S.sess['mcp'+m.id];
+  return crumbs(['Marketplace','<a style="color:var(--accent);cursor:pointer" onclick="S.kind=\'mcp\';go(1)">MCP servers</a>',m.id])+'<div class="spread"><div><h1>'+m.id+' '+lvlB(m.lvl)+'</h1><p class="sub">v'+m.ver+' &middot; '+m.team+'</p></div><div class="row"><button class="btn" onclick="S.flash=\'Connection test passed: '+m.tools.length+' tools found.\';render()">Test connection</button><button class="btn primary" '+(m.conn?'':'disabled')+' onclick="attach(\'mcp\',\''+m.id+'\')">'+(at?'Attached':'Use in my session')+'</button>'+(isAdmin()?'<button class="btn danger">Remove</button>':'')+'</div></div>'
+   +(m.conn?'':'<div class="banner warn"><div><b>Not connected.</b> Skills that need this server cannot run until an admin reconnects it. <a style="cursor:pointer;color:var(--accent)" onclick="go(7)">Open Connections</a></div></div>')
+   +'<div class="tabsx">'+tabs.map(t=>'<button class="'+(S.tab===t[0]?'on':'')+'" onclick="S.tab=\''+t[0]+'\';render()">'+t[1]+'</button>').join('')+'</div>'+c
+   +api([['MCP server and tools','Partial','harness GET /mcp/servers, tools; not proxied by the backend'],['Test connection','Partial','harness; confirm timeout and error shape'],['Used-by skills','To develop','needs requires.connectors / tools from skill manifests'],['Attach to session','Ready','POST /api/v1/harness/sessions/{id}/connectors (connectors); MCP attach to confirm']]);
+}
+
+/* ---------- 3 connector detail ---------- */
+function toggleConn(id){const c=S.conns.find(x=>x.id===id);c.en=!c.en;S.flash='Connector "'+id+'" '+(c.en?'enabled':'disabled')+'.';render();}
+function c3(){
+  const c=findItem('connector',S.sel)||S.conns[0];
+  return crumbs(['Marketplace','<a style="color:var(--accent);cursor:pointer" onclick="S.kind=\'connector\';go(1)">Connectors</a>',c.id])+'<div class="spread"><div><h1>'+c.id+' '+lvlB(c.lvl)+'</h1><p class="sub">'+c.kind+' &middot; v'+c.ver+' &middot; '+c.team+'</p></div><div class="row"><span class="sw"><span class="t '+(c.en?'on':'')+'" '+(isAdmin()?'onclick="toggleConn(\''+c.id+'\')"':'style="opacity:.5;cursor:not-allowed"')+'></span>'+(c.en?'Enabled':'Disabled')+'</span><button class="btn primary" '+(c.en?'':'disabled')+' onclick="attach(\'connector\',\''+c.id+'\')">'+(S.sess['connector'+c.id]?'Attached':'Use in my session')+'</button></div></div>'
+   +(isAdmin()?'':'<div class="pill">Enabling or disabling a connector needs the providers.manage permission.</div>')
+   +'<div class="split" style="grid-template-columns:1fr 1fr;margin-top:12px"><div class="card"><h3>About</h3><p>'+c.desc+'</p><h3 style="margin-top:12px">Configuration</h3><div class="kv">'+c.cfg.map(k=>'<div>'+k[0]+'</div><div>'+k[1]+'</div>').join('')+'</div><div class="pill" style="margin-top:8px">Secret values live in the vault and are never shown or logged.</div></div>'
+   +'<div><div class="card" style="margin-bottom:12px"><h3>Allowed deployment targets</h3>'+TARGETS.map(t=>'<span class="badge '+(S.matrix[c.id].includes(t)?'b-ok':'b-n')+'" style="margin-right:6px">'+t+(S.matrix[c.id].includes(t)?'':' (not allowed)')+'</span>').join('')+'<div class="hint">A skill that needs this connector cannot target a deployment where it is not allowed. Edited under Connector registry.</div></div>'
+   +'<div class="card"><h3>Used by</h3>'+(c.used.length?c.used.map(s=>'<div class="spread" style="padding:4px 0"><b>'+s+'</b><button class="btn sm" onclick="openSkill(\''+s+'\')">Open skill</button></div>').join(''):'<span class="pill">No skill declares this connector.</span>')+'<div style="margin-top:8px" class="pill">Plugins: '+(S.plugs.filter(p=>p.conns.includes(c.id)).map(p=>p.id).join(', ')||'none')+'</div></div></div></div>'
+   +api([['List and enable or disable','Ready','GET, PATCH /api/v1/harness/connectors/{name} (providers.manage)'],['Attach to session','Ready','POST /api/v1/harness/sessions/{id}/connectors'],['Allowed per deployment target','Design','connector registry check DEP-08 in the engineering guide'],['Used-by skills and plugins','To develop','reverse lookup from manifests']]);
+}
+
+/* ---------- 4 plugin detail ---------- */
+function installPlug(id){S.inst[id]=true;S.flash='Plugin "'+id+'" is enabled for your workspace.';render();}
+function c4(){
+  const p=findItem('plugin',S.sel)||S.plugs[0];
+  const miss=[];
+  p.mcps.forEach(m=>{const x=S.mcps.find(y=>y.id===m);if(!x||!x.conn)miss.push('MCP server "'+m+'" is not connected');});
+  p.conns.forEach(c=>{const x=S.conns.find(y=>y.id===c);if(!x||!x.en)miss.push('Connector "'+c+'" is disabled');});
+  const ext=p.conns.some(c=>(S.conns.find(y=>y.id===c)||{}).ext);
+  const row=(k,id,go2)=>{const st=statusOf(k,id);return '<div class="spread" style="padding:6px 0;border-bottom:1px solid var(--line2)"><div><b>'+id+'</b> '+(st[1]?'<span class="badge '+st[0]+'">'+st[1]+'</span>':'')+'</div><button class="btn sm" onclick="'+go2+'">Open</button></div>';};
+  return crumbs(['Marketplace','<a style="color:var(--accent);cursor:pointer" onclick="S.kind=\'plugin\';go(1)">Plugins</a>',p.id])+'<div class="spread"><div><h1>'+p.id+' '+lvlB(p.lvl)+'</h1><p class="sub">v'+p.ver+' &middot; '+p.team+'</p><p style="max-width:640px">'+p.desc+'</p></div><div class="row"><button class="btn primary" '+(S.inst[p.id]?'disabled':'')+' onclick="installPlug(\''+p.id+'\')">'+(S.inst[p.id]?'Enabled in my workspace':'Enable in my workspace')+'</button></div></div>'
+   +(miss.length?'<div class="banner warn"><div><b>Some parts are not ready.</b><ul style="margin:6px 0 0">'+miss.map(m=>'<li>'+m+'</li>').join('')+'</ul>You can still enable the plugin, but skills that need these parts will not run until they are fixed.</div></div>':'<div class="banner ok"><div>All parts are approved and ready.</div></div>')
+   +'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="card"><h3>Skills ('+p.skills.length+')</h3>'+p.skills.map(s=>'<div class="spread" style="padding:6px 0;border-bottom:1px solid var(--line2)"><b>'+s+'</b><button class="btn sm" onclick="openSkill(\''+s+'\')">Open skill</button></div>').join('')+'</div>'
+   +'<div class="card"><h3>MCP servers ('+p.mcps.length+')</h3>'+p.mcps.map(m=>row('mcp',m,'go(2,{sel:\''+m+'\',tab:\'overview\'})')).join('')+'</div>'
+   +'<div class="card"><h3>Connectors ('+p.conns.length+')</h3>'+p.conns.map(c=>row('connector',c,'go(3,{sel:\''+c+'\'})')).join('')+'</div></div>'
+   +'<div class="card" style="margin-top:12px"><h3>What this plugin can do</h3><div class="kv"><div>Sends data outside ADAPT</div><div>'+(ext?'<span class="badge b-warn">yes</span> through an external connector':'<span class="badge b-ok">no</span>')+'</div><div>Needs approval for</div><div>every part is reviewed on its own; the plugin inherits the lowest level ('+p.lvl+')</div></div></div>'
+   +api([['Plugin as a bundle of skills, MCP servers and connectors','To develop','no plugin model, manifest or endpoint found'],['Enable for workspace','To develop','needs an install record per workspace'],['Part status (connected, enabled)','Partial','harness connector and MCP status; join in the UI or a new endpoint'],['Permission rollup','Confirm','derive from parts; rule to confirm']]);
+}
+
+/* ---------- 5 add ---------- */
+function pickSet(g,id,on){const a=S.add.picked[g];const i=a.indexOf(id);if(on&&i<0)a.push(id);if(!on&&i>=0)a.splice(i,1);}
+function readAdd(){
+  const a=S.add;const v=id=>{const e=document.getElementById(id);return e?e.value:'';};
+  a.name=v('an');a.desc=v('ad');
+  if(a.kind==='mcp'){a.cmd=v('ac');}
+  if(a.kind==='connector'){a.secret=v('as');}
+}
+function setKind(k){readAdd();S.add.kind=k;S.add.err='';S.add.tested=false;render();}
+function testConn(){readAdd();S.add.tested=true;render();}
+function submitAdd(){
+  readAdd();const a=S.add;a.err='';
+  if(!a.name.trim())a.err='A name is required.';
+  else if(!/^[a-z0-9][a-z0-9-]*$/.test(a.name))a.err='Use lower-case letters, numbers and dashes in the name.';
+  else if(!a.desc.trim())a.err='Add a short description.';
+  else if(a.kind==='mcp'&&!a.cmd.trim())a.err=a.tr==='stdio'?'Enter the command that starts the server.':'Enter the server address.';
+  else if(a.kind==='mcp'&&a.tr==='sse'&&!/^https:\/\//.test(a.cmd.trim()))a.err='The address must start with https://.';
+  else if(a.kind==='connector'&&!a.secret.trim())a.err='Enter the name of the vault entry that holds the secret.';
+  else if(a.kind==='plugin'&&!(a.picked.skills.length+a.picked.mcps.length+a.picked.conns.length))a.err='Pick at least one skill, MCP server or connector.';
+  if(a.err)return render();
+  S.chk='pending';go(6);setTimeout(function(){S.chk='failed';if(S.screen===6)render();},1500);
+}
+function c5(){
+  if(!canAdd())return crumbs(['Marketplace','Add'])+forbidden('Adding to the marketplace needs the author or admin role.');
+  const a=S.add;
+  const pill=(k,l)=>'<button class="btn '+(a.kind===k?'primary':'')+'" onclick="setKind(\''+k+'\')">'+l+'</button>';
+  let f='<div class="field"><label class="l">Name</label><input type="text" id="an" value="'+esc(a.name)+'" placeholder="for example crm-lookup"></div><div class="field"><label class="l">Description</label><textarea id="ad">'+esc(a.desc)+'</textarea></div>';
+  if(a.kind==='mcp'){
+    f+='<div class="field"><label class="l">Transport</label><div class="row"><label><input type="radio" name="tr" '+(a.tr==='stdio'?'checked':'')+' onchange="readAdd();S.add.tr=\'stdio\';S.add.tested=false;render()"> stdio (a command)</label><label><input type="radio" name="tr" '+(a.tr==='sse'?'checked':'')+' onchange="readAdd();S.add.tr=\'sse\';S.add.tested=false;render()"> sse (a web address)</label></div></div>'
+     +'<div class="field"><label class="l">'+(a.tr==='stdio'?'Command':'Address')+'</label><input type="text" id="ac" value="'+esc(a.cmd)+'" placeholder="'+(a.tr==='stdio'?'npx my-server-mcp':'https://server.example.com/sse')+'"><div class="hint">'+(a.tr==='stdio'?'Only commands on the approved list can run.':'Only hosts on the approved list can be reached.')+' Environment values are named here and filled from the vault, never typed in.</div></div>'
+     +'<div class="row"><button class="btn" onclick="testConn()">Test connection</button></div>'
+     +(a.tested?'<div class="banner ok"><div><b>Connected.</b> 5 tools found: search_items, get_item, list_items, create_item, delete_item. The tool list is stored with the submission.</div></div>':'');
+  }
+  if(a.kind==='connector'){
+    f+='<div class="field"><label class="l">Kind</label><select onchange="readAdd();S.add.ckind=this.value;render()">'+['oauth','token','database'].map(k=>'<option '+(a.ckind===k?'selected':'')+'>'+k+'</option>').join('')+'</select></div>'
+     +'<div class="field"><label class="l">Vault entry for the secret</label><input type="text" id="as" value="'+esc(a.secret)+'" placeholder="vault/connectors/my-connector"><div class="hint">Give the name of the vault entry. Secret values are never typed here and are never stored in the submission.</div></div>'
+     +'<div class="field"><label class="l">Deployment targets it may be used in</label><div class="row">'+TARGETS.map(t=>'<label><input type="checkbox" '+(t!=='production'?'checked':'')+'> '+t+'</label>').join('')+'</div><div class="hint">An admin confirms these in the Connector registry.</div></div>';
+  }
+  if(a.kind==='plugin'){
+    const grp=(g,l,list,idf)=>'<div class="card"><h3>'+l+'</h3>'+list.map(x=>'<label class="row" style="padding:4px 0"><input type="checkbox" '+(a.picked[g].includes(x)?'checked':'')+' onchange="pickSet(\''+g+'\',\''+x+'\',this.checked)"> '+x+'</label>').join('')+'</div>';
+    f+='<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">'+grp('skills','Skills',SKILLS)+grp('mcps','MCP servers',S.mcps.map(x=>x.id))+grp('conns','Connectors',S.conns.map(x=>x.id))+'</div><div class="hint">Only approved items can be bundled. Each part keeps its own review and level.</div>';
+  }
+  return crumbs(['Marketplace','Add to marketplace'])+'<h1>Add to the marketplace</h1><p class="sub">Choose what you are adding. It goes through the same checks and review as a skill.</p>'
+   +'<div class="row" style="margin-bottom:14px">'+pill('mcp','MCP server')+pill('connector','Connector')+pill('plugin','Plugin')+'</div>'
+   +(a.err?'<div class="banner bad"><div>'+esc(a.err)+'</div></div>':'')+'<div style="max-width:720px">'+f+'</div>'
+   +'<div class="row" style="margin-top:14px"><button class="btn" onclick="go(1)">Cancel</button><button class="btn primary" onclick="submitAdd()">Submit for checks</button></div>'
+   +api([['Create MCP server','Partial','harness POST /mcp/servers (stdio, sse); marketplace submit flow to confirm'],['Create connector','To develop','registry is read and enable/disable only today'],['Secret handling','Design','vault reference only; never in the UI or logs'],['Submit, checks, review for these kinds','To develop','marketplace contract covers skills only'],['Approved command and host lists','Confirm','admin lists, like deployment targets']]);
+}
+
+/* ---------- 6 checks ---------- */
+function setChk(v){S.chk=v;render();if(v==='pending')setTimeout(function(){S.chk='failed';if(S.screen===6)render();},1500);}
+function checksFor(k){
+  if(k==='mcp')return [['Command or host is on the approved list','ok',''],['Server starts and answers','ok',''],['Tool definitions are valid','warn','Tool "delete_item" has no description. Add one so reviewers can judge it.'],['Tool names do not clash with other servers','fail','"search_items" is already provided by "ticket-tracker". Rename it or prefix it.'],['No secret values in the command or environment','ok','']];
+  if(k==='connector')return [['Secret is a vault reference','ok',''],['No secret value found in the configuration','ok',''],['Deployment targets are allowed by the registry','fail','Production is not allowed for new connectors. Ask an admin or remove it.'],['Scopes are as narrow as possible','warn','Scope "accounts.write" is wider than the description says.']];
+  return [['Every bundled part exists and is approved','ok',''],['No part is retired or suspended','ok',''],['Skills only use connectors and servers in the bundle','fail','"release-notes-writer" also needs "github", which is not in the bundle.'],['Combined permissions are declared','warn','The bundle sends data outside ADAPT through "crm". State this in the description.']];
+}
+function c6(){
+  const a=S.add;const ck=checksFor(a.kind);
+  const stages=['Submitted','Checks','Review','Published'];const cur=S.chk==='passed'?3:1;
+  const mk=v=>({ok:'<span class="badge b-ok">pass</span>',warn:'<span class="badge b-warn">warning</span>',fail:'<span class="badge b-bad">fail</span>'}[v]);
+  const bad=ck.filter(x=>x[1]==='fail').length;
+  let ban;
+  if(S.chk==='pending')ban='<div class="banner info"><div style="flex:1"><b>Running checks.</b> This page updates by itself.<div class="bar" style="margin-top:8px"><i style="width:60%"></i></div></div></div>';
+  else if(S.chk==='passed')ban='<div class="banner ok"><div><b>All checks passed.</b> It is now waiting for a reviewer. You will get a notification.</div></div>';
+  else ban='<div class="banner bad"><div><b>'+bad+' check'+(bad>1?'s':'')+' failed.</b> Fix them and submit again. Failed items do not reach review.</div></div>';
+  return crumbs(['Marketplace','Add to marketplace','Check results'])+'<div class="spread"><div><h1>Check results</h1><p class="sub">'+esc(a.name||'new-item')+' ('+({mcp:'MCP server',connector:'Connector',plugin:'Plugin'}[a.kind])+')</p></div></div>'
+   +'<div class="steps">'+stages.map((s,i)=>'<div class="step '+(i===cur?'on':(i<cur?'done':''))+'"><span class="n">'+(i<cur?'&#10003;':(i+1))+'</span>'+s+'</div>').join('')+'</div>'
+   +'<div class="row pill" style="margin-bottom:8px">Demo state: '+['pending','failed','passed'].map(x=>'<button class="btn sm '+(S.chk===x?'primary':'')+'" onclick="setChk(\''+x+'\')">'+x+'</button>').join('')+'</div>'+ban
+   +(S.chk==='pending'?'':'<table class="table"><tr><th>Check</th><th>Result</th><th>Detail</th></tr>'+ck.map(x=>'<tr><td><b>'+x[0]+'</b></td><td>'+(S.chk==='passed'&&x[1]==='fail'?mk('ok'):mk(x[1]))+'</td><td>'+(S.chk==='passed'&&x[1]==='fail'?'':x[2])+'</td></tr>').join('')+'</table>')
+   +'<div class="row" style="margin-top:12px"><button class="btn" onclick="go(5)">Back to edit</button><button class="btn" onclick="openOther(\'b\',1)">Scan results (same as skills)</button><button class="btn" onclick="openOther(\'b\','+(S.role==='reviewer'||S.role==='admin'?3:5)+')">'+(S.role==='reviewer'||S.role==='admin'?'Review queue':'My submissions')+'</button></div>'
+   +api([['Scan, review queue, decisions, notifications','Design','same marketplace flow as skills: /reviews, /review-decisions, /me/notifications'],['Kind-specific checks above','To develop','new rules beyond the skill rules (SUBMIT, DEP-08)'],['Connector registry check','Design','DEP-08: connector exists and is allowed per deployment target'],['Secret scanning','To develop','SEC rules are deferred in the engineering guide']]);
+}
+
+/* ---------- 7 connections ---------- */
+function toolsDlg(){const m=S.mcps.find(x=>x.id===S.dlgTools);return '<div class="dlg"><div class="box" style="width:520px;max-width:92vw"><h2 style="margin-top:0">Tools in '+m.id+'</h2><table class="table"><tr><th>Tool</th><th>What it does</th></tr>'+m.tools.map(t=>'<tr><td style="font-family:Consolas,monospace;font-size:12px">'+t[0]+'</td><td>'+t[1]+'</td></tr>').join('')+'</table><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" onclick="S.dlgTools=null;render()">Close</button></div></div></div>';}
+function addDlg(){return '<div class="dlg"><div class="box" style="width:440px;max-width:92vw"><h2 style="margin-top:0">Add MCP server</h2><div class="field"><label class="l">Name</label><input type="text" id="dn"></div><div class="field"><label class="l">Transport</label><select id="dt"><option>stdio</option><option>sse</option></select></div><div class="field"><label class="l">Command or address</label><input type="text" id="dc"></div><div id="derr" style="color:var(--bad);font-size:12px;min-height:16px"></div><div class="row" style="justify-content:flex-end"><button class="btn" onclick="S.dlgAdd=false;render()">Cancel</button><button class="btn primary" onclick="saveSrv()">Add</button></div></div></div>';}
+function saveSrv(){const n=document.getElementById('dn').value.trim(),t=document.getElementById('dt').value,c=document.getElementById('dc').value.trim();if(!n||!c){document.getElementById('derr').textContent='Name and command or address are required.';return;}if(!/^[a-z0-9][a-z0-9-]*$/.test(n)){document.getElementById('derr').textContent='Use lower-case letters, numbers and dashes in the name.';return;}if(S.mcps.some(function(x){return x.id===n;})){document.getElementById('derr').textContent='A server with this name already exists.';return;}S.mcps.push({id:n,desc:'Added from Connections.',team:'You',ver:'0.1.0',lvl:'base',tr:t,cmd:c,conn:true,vis:'workspace',tools:[['example_tool','Discovered on connect.']],used:[]});S.dlgAdd=false;S.flash='Server "'+n+'" added and connected.';render();}
+function reconnect(id){S.mcps.find(x=>x.id===id).conn=true;S.flash='Reconnected "'+id+'".';render();}
+function rmSrv(id){S.mcps=S.mcps.filter(x=>x.id!==id);render();}
+function c7(){
+  return crumbs(['Connections'])+'<div class="spread"><div><h1>Connections</h1><p class="sub">Servers and connectors available to your sessions. This is the management view of what the catalog lists.</p></div><button class="btn primary" '+(canAdd()?'':'disabled')+' onclick="S.dlgAdd=true;render()">+ Add MCP server</button></div>'
+   +'<h2>MCP servers</h2><table class="table"><tr><th>Name</th><th>Transport</th><th>Status</th><th>Tools</th><th></th></tr>'+S.mcps.map(m=>'<tr><td><b>'+m.id+'</b></td><td>'+m.tr+'</td><td>'+(m.conn?'<span class="badge b-ok">connected</span>':'<span class="badge b-warn">not connected</span>')+'</td><td>'+m.tools.length+'</td><td><button class="btn sm" onclick="S.dlgTools=\''+m.id+'\';render()">View tools</button> '+(m.conn?'':'<button class="btn sm primary" '+(isAdmin()?'':'disabled')+' onclick="reconnect(\''+m.id+'\')">Reconnect</button> ')+'<button class="btn sm" onclick="go(2,{sel:\''+m.id+'\',tab:\'overview\'})">Open</button> <button class="btn sm danger" '+(isAdmin()?'':'disabled')+' onclick="rmSrv(\''+m.id+'\')">Remove</button></td></tr>').join('')+'</table>'
+   +'<h2>Connectors</h2><table class="table"><tr><th>Name</th><th>Kind</th><th>Enabled</th><th>In my session</th><th></th></tr>'+S.conns.map(c=>'<tr><td><b>'+c.id+'</b><div class="pill">'+c.desc+'</div></td><td>'+c.kind+'</td><td><span class="sw"><span class="t '+(c.en?'on':'')+'" '+(isAdmin()?'onclick="toggleConn(\''+c.id+'\')"':'style="opacity:.5;cursor:not-allowed"')+'></span></span></td><td>'+(S.sess['connector'+c.id]?'<span class="badge b-ok">attached</span>':'<span class="pill">not attached</span>')+'</td><td><button class="btn sm" '+(c.en?'':'disabled')+' onclick="attach(\'connector\',\''+c.id+'\')">Attach</button> <button class="btn sm" onclick="go(3,{sel:\''+c.id+'\'})">Open</button></td></tr>').join('')+'</table>'
+   +(isAdmin()?'':'<div class="pill">Enabling, disabling, reconnecting and removing need the providers.manage permission (Admin).</div>')
+   +api([['List and toggle connectors','Ready','GET, PATCH /api/v1/harness/connectors'],['Attach and detach in a session','Ready','POST, DELETE /api/v1/harness/sessions/{id}/connectors'],['MCP servers, tools, add and remove','Partial','harness only; not proxied by the backend yet'],['Existing page','Ready','frontend/src/app/connections (this screen mirrors it)']]);
+}
+
+/* ---------- 8 skill requirements ---------- */
+function c8(){
+  const reqs=REQ[S.reqSkill]||[];
+  const rows=reqs.map(r=>{
+    const k=r[0],id=r[1];const x=findItem(k,id);
+    let st,act='';
+    if(!x){st='<span class="badge b-bad">not in catalog</span>';}
+    else if(k==='mcp'){st=x.conn?'<span class="badge b-ok">ready</span>':'<span class="badge b-warn">not connected</span>';act=x.conn?'':'Ask an admin to reconnect';}
+    else{const prod=S.matrix[id]&&S.matrix[id].length;st=!x.en?'<span class="badge b-warn">disabled</span>':(!prod?'<span class="badge b-bad">not allowed in any target</span>':'<span class="badge b-ok">ready</span>');act=!x.en?'Ask an admin to enable':'';}
+    return {k:k,id:id,st:st,act:act,ok:st.includes('b-ok')};
+  });
+  const miss=rows.filter(r=>!r.ok).length;
+  return crumbs(['Marketplace','Skills','Requirements'])+'<div class="spread"><div><h1>Skill requirements</h1><p class="sub">What a skill needs before it can run for you. A skill lists these in its manifest as connectors and tools.</p></div><button class="btn" onclick="openSkill(S.reqSkill)">Open skill</button></div>'
+   +'<div class="field" style="max-width:360px"><label class="l">Skill</label><select onchange="S.reqSkill=this.value;render()">'+SKILLS.map(s=>'<option '+(S.reqSkill===s?'selected':'')+'>'+s+'</option>').join('')+'</select></div>'
+   +(reqs.length?(miss?'<div class="banner warn"><div><b>'+miss+' of '+rows.length+' requirements are not ready.</b> The skill cannot run until they are fixed.</div></div>':'<div class="banner ok"><div><b>Ready to run.</b> All requirements are available to you.</div></div>')+'<table class="table"><tr><th>Type</th><th>Name</th><th>Status for you</th><th></th></tr>'+rows.map(r=>'<tr><td>'+(r.k==='mcp'?'MCP server':'Connector')+'</td><td><b>'+r.id+'</b></td><td>'+r.st+(r.act?'<div class="pill">'+r.act+'</div>':'')+'</td><td><button class="btn sm" onclick="go('+(r.k==='mcp'?2:3)+',{sel:\''+r.id+'\',tab:\'overview\'})">Open</button> '+(r.ok&&r.k==='connector'?'<button class="btn sm" onclick="attach(\'connector\',\''+r.id+'\')">'+(S.sess['connector'+r.id]?'Attached':'Attach')+'</button>':'')+'</td></tr>').join('')+'</table>':'<div class="empty"><div class="big">&#10003;</div><h2>No requirements</h2><p>This skill does not need any connector or server.</p></div>')
+   +'<h2>Plugins that include this skill</h2><div>'+(S.plugs.filter(p=>p.skills.includes(S.reqSkill)).map(p=>'<button class="btn sm" onclick="go(4,{sel:\''+p.id+'\'})">'+p.id+'</button> ').join('')||'<span class="pill">none</span>')+'</div>'
+   +api([['Skill manifest declares requires.connectors','Ready','draft section "connectors" and adapt-skill.yml (marketplace drafts)'],['Tool and MCP requirements in the manifest','Confirm','the guide covers connectors; MCP tools not confirmed'],['Runtime projection into SKILL.md frontmatter','Confirm','open item in the engineering guide'],['Status for current user','Partial','join of connector and MCP status with the manifest, in the UI or a new endpoint']]);
+}
+
+/* ---------- 9 registry ---------- */
+function c9(){
+  if(!isAdmin())return crumbs(['Marketplace','Connector registry'])+forbidden('The registry is for admins.');
+  return crumbs(['Marketplace','Connector registry'])+'<h1>Connector registry</h1><p class="sub">Which connectors a skill may use in each deployment target. The submit check DEP-08 reads this.</p>'
+   +'<table class="table"><tr><th>Connector</th>'+TARGETS.map(t=>'<th style="text-align:center">'+t+'</th>').join('')+'</tr>'+S.conns.map(c=>'<tr><td><b>'+c.id+'</b><div class="pill">'+c.kind+'</div></td>'+TARGETS.map(t=>'<td style="text-align:center"><input type="checkbox" '+(S.matrix[c.id].includes(t)?'checked':'')+' onchange="var a=S.matrix[\''+c.id+'\'];var i=a.indexOf(\''+t+'\');if(this.checked&&i<0)a.push(\''+t+'\');if(!this.checked&&i>=0)a.splice(i,1);S.flash=\'Saved.\';render()"></td>').join('')+'</tr>').join('')+'</table>'
+   +'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:16px"><div class="card"><h3>Approved commands (stdio)</h3><div style="font-family:Consolas,monospace;font-size:12px;line-height:1.9">npx transcript-store-mcp<br>file-reader-mcp<br>sql-inspector-mcp</div><button class="btn sm" style="margin-top:8px">Add command</button></div><div class="card"><h3>Approved hosts (sse)</h3><div style="font-family:Consolas,monospace;font-size:12px;line-height:1.9">sql-inspector.example.com<br>tickets.example.com</div><button class="btn sm" style="margin-top:8px">Add host</button></div></div>'
+   +'<div class="banner info"><div>Hosts that are not on the list are blocked, so a server cannot be pointed at an internal address.</div></div>'
+   +api([['Connector registry','Ready','GET /api/v1/harness/connectors; the guide lists a connector registry as an admin list'],['Allowed per deployment target','Design','DEP-08 and admin lists (like deployment targets, categories, licenses)'],['Approved commands and hosts','To develop','new admin lists; SSRF and allowlist rules']]);
+}
+render();
+</script>
+</body>
+</html>
