@@ -3,34 +3,218 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>E8 MCP core - API Collection</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>MCP Servers, Connectors and Plugins - API Collection</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--line:#e1e4e8;--text:#1f2328;--muted:#5f6b7a;--accent:#1473e6;--blue:#e8f1fd;--ok:#1a7f4b;--green:#e3f4e9;--warn:#9a5b00;--amber:#fff3d6;--navy:#14233b}
-*{box-sizing:border-box}body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);overflow-wrap:anywhere}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-header{background:var(--navy);color:#fff;padding:20px 28px}header h1{margin:0;font-size:23px}header p{margin:5px 0 0;color:#c6d1e1;font-size:13px}
-main{padding:22px 28px 65px;max-width:1100px;margin:0 auto}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
-.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600}
-.available{background:var(--green);color:var(--ok)}.placeholder{background:var(--amber);color:var(--warn)}
-.note{background:var(--blue);border-left:3px solid var(--accent);border-radius:6px;padding:11px 13px;margin:12px 0}
-.tbl{overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
-table{width:100%;border-collapse:collapse}th{text-align:left;font-size:12px;background:#fafbfc;color:var(--muted)}
-td,th{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
-.eid{font-weight:700;white-space:nowrap}.muted{color:var(--muted)}code{font:12px ui-monospace,Consolas,monospace}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:root{--bg:#f6f7f9;--card:#fff;--line:#e1e4e8;--text:#1f2328;--muted:#5f6b7a;--accent:#1473e6;--blue:#e8f1fd;--ok:#1a7f4b;--green:#e3f4e9;--warn:#9a5b00;--amber:#fff3d6;--bad:#b42318;--red:#fde7e5;--navy:#14233b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}code,pre,.path{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
+header{background:var(--navy);color:white;padding:20px 28px}header h1{margin:0;font-size:23px}header p{margin:5px 0;color:#c6d1e1;font-size:13px}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr)}nav{position:sticky;top:0;height:100vh;overflow:auto;background:white;border-right:1px solid var(--line);padding:16px 12px}
+nav h3{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:18px 8px 6px}nav a{display:block;color:var(--text);font-size:12px;padding:6px 8px;border-radius:6px}nav a:hover{background:var(--blue)}
+main{padding:22px 28px 65px;max-width:1450px;min-width:0}h2{font-size:20px;margin:28px 0 12px}h3{font-size:15px;margin:14px 0 8px}
+.card,details.op{background:white;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:white;border:1px solid var(--line);border-radius:10px;padding:14px}.stat b{display:block;font-size:28px;color:var(--accent)}.stat span,.muted{color:var(--muted)}.small{font-size:12px}
+.note{background:var(--blue);border-left:3px solid var(--accent);border-radius:6px;padding:11px 13px;margin:12px 0}.warn{background:var(--amber);border-color:#d19a00}
+.tbl{overflow:auto;border:1px solid var(--line);border-radius:8px;margin:10px 0}table{width:100%;border-collapse:collapse;background:white}th{text-align:left;font-size:12px;background:#fafbfc;color:var(--muted)}td,th{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}td{font-size:12px}td code{overflow-wrap:anywhere}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;background:var(--blue);color:#0b4ea2}.available{background:var(--green);color:var(--ok)}.gap{background:var(--red);color:var(--bad)}.confirm{background:var(--blue);color:#0b4ea2}.grey{background:#eceff3;color:#3d4651}.proposed{background:var(--amber);color:var(--warn)}.method{display:inline-block;min-width:48px;text-align:center;background:var(--ok);color:white;font:bold 11px/21px Consolas,monospace;border-radius:4px;padding:0 6px}.method.POST{background:var(--accent)}.method.PUT{background:#9a5b00}.method.PATCH{background:#6b4fbb}.method.DELETE{background:var(--bad)}
+details.op{padding:0}details.op>summary{cursor:pointer;display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:13px 15px;list-style:none}details.op>summary::-webkit-details-marker{display:none}details.op[open]>summary{border-bottom:1px solid var(--line)}.body{padding:6px 16px 18px}.path{font-weight:bold;overflow-wrap:anywhere}.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+pre{background:#0f1b2d;color:#d7e2f0;border-radius:8px;padding:12px;overflow:auto;max-height:430px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+.try{background:#f8fafc;border:1px dashed #b9c6d6;border-radius:8px;padding:13px;margin-top:12px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+label{display:block;font-size:12px;color:var(--muted);margin:9px 0 4px}input,textarea,select{width:100%;padding:7px 9px;border:1px solid #c9d1db;border-radius:6px;font:inherit;background:white}textarea{font:12px/1.5 Consolas,monospace;min-height:110px}
+button{cursor:pointer;border:1px solid #c9d1db;background:white;border-radius:6px;padding:7px 12px;font:600 12px Arial,sans-serif}button.primary{background:var(--accent);color:white;border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.fields td:first-child{font-family:Consolas,monospace}.required{color:var(--bad)}.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.flow span{border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}nav{position:static;height:auto;border-bottom:1px solid var(--line)}nav a{display:inline-block}.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}main{padding:16px}}
+@media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr)}header{padding:16px}}
+@media print{nav,.try,.actions{display:none}.layout{display:block}main{max-width:none;padding:0}.stats{grid-template-columns:repeat(4,1fr)}pre{max-height:none}details.op{break-inside:avoid}a{color:inherit}}
 </style>
 </head>
 <body>
-<header><h1>E8 MCP core - API Collection</h1><p>Placeholder - content to be added</p></header>
+<header>
+<p style="margin:0 0 8px"><a href="index.html" style="color:#c6d1e1">&larr; All API collections</a></p>
+<h1>MCP Servers, Connectors and Plugins - API Collection</h1>
+<p>Catalog | View tools | Detail | Test connection | Use in my session | Add to marketplace</p>
+<p>Frontend-only delivery with mock APIs. Based on the Marketplace proposal "MCP servers, connectors and plugins" (December 2026). Extension endpoints are proposed contracts; session attach endpoints exist in the harness.</p>
+</header>
+<div class="layout">
+<nav aria-label="Document sections" id="nav">
+<h3>Collection</h3><a href="#overview">1. Overview and page mapping</a><a href="#contracts">2. Request and response schemas</a><a href="#gaps">3. Gaps and decisions</a><a href="#scenarios">4. Frontend acceptance scenarios</a><a href="#references">5. Source references</a>
+<div id="opnav"></div>
+</nav>
 <main>
-<p><a href="index.html">&larr; Back to index</a></p>
-<div class="card"><span class="badge placeholder">Placeholder</span>
-<h2>E8 MCP core</h2>
-<p class="muted">The API collection for this epic has not been written yet.</p>
-<p>Planned sections, matching the E5 collection:</p>
-<ol><li>Overview and page mapping</li><li>Request and response schemas</li><li>Gaps and decisions</li><li>Frontend acceptance scenarios</li><li>Source references</li></ol></div>
-</main>
+<section id="overview">
+<h2 style="margin-top:0">1. Overview</h2>
+<div class="stats" id="stats"></div>
+<div class="note"><b>Scope and evidence:</b> The Marketplace gains a new area at <code>/marketplace/extensions</code> that lists <b>MCP servers</b>, <b>connectors</b> and <b>plugins</b> (bundles of skills, MCP servers and connectors). Users browse and search them, see each one's tools and which skills use it, test the connection, attach it to their playground session, and submit new ones for the same checks and review as skills. A "Ready" badge means the route exists in the repo today; "Partial" exists with gaps; "To develop" was not found. None of this establishes deployment or end-to-end readiness. Review itself is the existing Marketplace review and is not a screen here.</div>
+<div class="card">
+<h3>How the collection is used</h3>
+<div class="flow"><span>Catalog</span><b>&rarr;</b><span>Detail page</span><b>&rarr;</b><span>Test connection</span><b>&rarr;</b><span>Use in my session</span><b>&rarr;</b><span>Attached banner</span></div>
+<div class="flow" style="margin-top:10px"><span>Add to marketplace</span><b>&rarr;</b><span>Pick kind</span><b>&rarr;</b><span>Fill the form (test connection for MCP)</span><b>&rarr;</b><span>Submit for checks</span><b>&rarr;</b><span>Review (existing)</span></div>
+<p class="small">Extension paths below are relative to <code>/api/v1/marketplace</code> (for example <code>GET /api/v1/marketplace/extensions</code>); session attach paths are absolute under <code>/api/v1/harness</code>. All paths must stay under <code>/api</code> so the frontend proxy and nginx forward them. <code>kind</code> is <code>mcp_server</code>, <code>connector</code> or <code>plugin</code>. Reading (#1 to #4) is open to any signed-in user in the tenant; submitting (#7) follows the skill submit permission; test connection (#5, #6) and attach (#8) need a confirmed permission.</p>
+<div class="note warn"><b>Mock-only document:</b> "Run mock" produces illustrative local response fixtures. It makes no network requests, accepts no tokens and stores nothing. It is not a stateful backend or a permissions validator. Example identities and content are fictional. Secrets are never part of any request: the frontend only sends vault names (<code>env_names</code>, <code>vault_ref</code>).</div>
+</div>
+<h3>Page mapping</h3>
+<div class="tbl"><table><thead><tr><th>Screen</th><th>Route</th><th>Reuse from current source</th><th>Mock / unresolved requirements</th></tr></thead><tbody>
+<tr><td>Catalog</td><td><code>/marketplace/extensions</code></td><td>#1 list with tab counts; existing connectors list (<code>GET /api/v1/harness/connectors</code>)</td><td>Card contract for three kinds is not agreed: <code>/catalog</code> has an <code>mcp_connector</code> kind but no description, team, level, transport or status. Whether tab counts follow the search is to confirm.</td></tr>
+<tr><td>View tools modal</td><td>opened from a card or row</td><td>#3 tools</td><td>Harness can list tools but there is no backend route. Needs loading, empty and error states.</td></tr>
+<tr><td>Detail page</td><td><code>/marketplace/extensions/:kind/:id</code></td><td>#2, #3, #4, #5; #8 and #9 for the Attached state</td><td>Used-by reverse lookup does not exist. Attaching an MCP server works only if MCP servers are stored as connectors of kind <code>mcp</code>; the current playground session must be identified.</td></tr>
+<tr><td>Add to the marketplace</td><td><code>/marketplace/extensions/new</code></td><td>#6 test an unsaved MCP server; #7 submit; approved skills (<code>GET /api/v1/marketplace/catalog/skills</code>); deployment targets from Marketplace admin lists</td><td>Submit, checks and review exist for skills only. No plugin model. Approved command and host lists are not an admin list. Secret handling is a design rule.</td></tr>
+</tbody></table></div>
+<div class="actions row"><button id="expand">Expand all endpoints</button><button id="collapse">Collapse all endpoints</button><button id="print">Print / save PDF</button></div>
+<h3>Endpoint index</h3><div class="tbl"><table><thead><tr><th>Page / use</th><th>Method and path</th><th>Status</th></tr></thead><tbody id="index"></tbody></table></div>
+</section>
+<section id="contracts"><h2>2. Request and response schemas</h2>
+<p class="small muted">* marks required request fields. Nullable values are explicitly marked. Date-time values are ISO 8601 strings; enum values are case-sensitive. Example values are illustrative.</p>
+<div class="card"><h3>Try a mock response</h3><p>Each endpoint has editable query/body fields and a scenario selector. A success fixture illustrates the response shape; it does not validate or apply your edited request. Error scenarios come from the error cases listed for that endpoint.</p><p class="small">Errors use the existing <code>application/problem+json</code> format: <code>code</code>, plus <code>invalid_params: [{name, reason}]</code> for field errors. Field reasons used here: <code>command_not_allowed</code>, <code>host_not_allowed</code>, <code>item_not_approved</code>. A missing item (404) must still return a JSON body. 502 or 504 means the MCP server was unreachable or slow. 401 (session expired) signs the user out, as today.</p></div>
+<div id="ops"></div></section>
+<section id="gaps"><h2>3. Gaps and decisions before real integration</h2>
+<div class="tbl"><table><thead><tr><th>Area</th><th>Current evidence</th><th>Used by and decision</th></tr></thead><tbody id="gaprows"></tbody></table></div>
+<p class="small muted">Status key: <span class="badge available">Ready</span> exists in the repo; <span class="badge proposed">Partial</span> exists with gaps; <span class="badge confirm">Confirm</span> needs an answer from the backend team; <span class="badge gap">To develop</span> not found; <span class="badge grey">Design</span> rule to agree.</p>
+</section>
+<section id="scenarios"><h2>4. Frontend acceptance scenarios</h2>
+<div class="tbl"><table><thead><tr><th>Screen</th><th>Mock scenarios to cover</th></tr></thead><tbody>
+<tr><td>Catalog</td><td>Populated / empty / loading / failure per tab (MCP servers, Connectors, Plugins) with counts; search runs on Search, not while typing; level badge (verified, base); MCP cards show transport, tool count and connected / not connected / error; plugin cards show part counts; counts with and without a search term (behaviour to confirm).</td></tr>
+<tr><td>View tools modal</td><td>Tools listed with name and description; loading, empty and error states; 502/504 shows an error in the modal; Close button and Esc close it.</td></tr>
+<tr><td>Detail page</td><td>Overview, Tools (with input schema link per tool, optional) and Used by skills tabs; Test connection success and failed (<code>ok: false</code> with <code>error_code</code>); Use in my session changes the button to Attached and shows the banner; 403 hides or disables Test connection and Use in my session; 404 shows the "Not found" page from a JSON body.</td></tr>
+<tr><td>Add to marketplace: MCP server</td><td>stdio needs an approved command; sse needs an https URL on an allowed host; environment values chosen by name from the vault; unsaved Test connection (#6); <code>command_not_allowed</code> and <code>host_not_allowed</code> shown under Command or URL.</td></tr>
+<tr><td>Add to marketplace: connector</td><td>Connector kind (oauth, token, database), vault entry name, deployment targets (dev, staging, production) from the admin list.</td></tr>
+<tr><td>Add to marketplace: plugin</td><td>Pick approved skills, MCP servers and connectors; unapproved item marked in its list (<code>item_not_approved</code>).</td></tr>
+<tr><td>Submit</td><td>201 with draft status; invalid field error under the field named in <code>invalid_params</code>; name already taken (409) under Name; 403 hides or disables Submit; Cancel returns without saving.</td></tr>
+<tr><td>Session</td><td>401 signs the user out; attach then reload shows Attached from the session connector list.</td></tr>
+</tbody></table></div>
+</section>
+<section id="references"><h2>5. Source references</h2>
+<p>This collection is derived from the Marketplace proposal "MCP servers, connectors and plugins" (December 2026). No pinned repository revision or implementation line references were supplied, so none are linked. No backend implementation or repository changes are included in this deliverable.</p>
+<ul>
+<li>Existing routes named by the proposal: <code>GET, PATCH /api/v1/harness/connectors</code>; <code>GET, POST, DELETE /api/v1/harness/sessions/{id}/connectors</code>; <code>GET /api/v1/marketplace/catalog/skills</code>; Marketplace admin lists (<code>deployment_target</code>).</li>
+<li>Connector host allow-list: environment setting <code>HARNESS_CONNECTOR_ALLOWED_HOSTS</code>.</li>
+<li>Skill manifests already declare <code>requires.connectors</code>; there is no reverse lookup.</li>
+</ul>
+</section>
+</main></div>
+<noscript><p>This document requires JavaScript to render the endpoint collection and interactive mock examples.</p></noscript>
+<script>
+'use strict';
+const PREFIX='/api/v1/marketplace';
+const f=(name,type,required,description)=>({name,type,required,description});
+const idP=f('id','path string',true,'Extension identifier, for example mcp.transcript-store.');
+const sessP=f('id','path string',true,'Playground session identifier. How the current session is found is to confirm.');
+const KIND='mcp_server | connector | plugin', LEVEL='base | verified | certified', STATUS='connected | not_connected | error';
+const card={id:'mcp.transcript-store',kind:'mcp_server',name:'transcript-store',description:'Reads meeting transcripts and recordings metadata from the team store.',version:'1.2.0',team:'Consulting Delivery',level:'verified',transport:'stdio',tool_count:6,status:'connected'};
+const cardFields=[f('id','string',true,'Extension identifier.'),f('kind',KIND,true,'All items.'),f('name','string',true,'Display name.'),f('description','string',true,'Card description.'),f('version','string',true,'Version.'),f('team','string',true,'Owning team.'),f('level',LEVEL,true,'Badge on cards and the detail page.'),f('transport','stdio | sse',false,'MCP servers only.'),f('tool_count','integer',false,'MCP servers only.'),f('status',STATUS,false,'MCP servers only.'),f('connector_kind','oauth | token | database',false,'Connectors only.'),f('part_counts','{skills, mcp_servers, connectors}',false,'Plugins only; names of approved items are counted per kind.')];
+const detail={...card,owner:'dana@adobe.com',created_at:'2026-11-02T09:14:00Z',updated_at:'2026-12-01T11:40:00Z',used_by_count:1,url:null,command:'npx transcript-store-mcp',env_names:['TRANSCRIPT_STORE_TOKEN']};
+const S={
+ ExtensionCard:Object.fromEntries(cardFields.map(r=>[r.name,r.type])),
+ McpTool:{name:'string',description:'string',inputSchema:'JSON Schema object (optional; MCP spec casing)'},
+ UsedBySkill:{skill_id:'string',name:'string',version:'string'},
+ TestResult:{ok:'boolean',tool_count:'integer | null',latency_ms:'integer | null',error_code:'string | null (catalog code, set when ok is false)'}
+};
+const prob=(status,title,detail,invalid)=>({type:'about:blank',title,status,detail,request_id:'mock-request-1',invalid_params:invalid||[]});
+const E={
+ 401:['401','Session expired','Sign out (existing behaviour).'],
+ 403:['403','No permission','Button hidden or disabled.'],
+ 404:['404','Item does not exist','"Not found" page; the response must have a JSON body.'],
+ 502:['502','MCP server unreachable','Test connection shows failed; tools show an error.'],
+ 504:['504','MCP server too slow','Test connection shows failed; tools show an error.']
+};
+const err=(k)=>({id:k,label:E[k][0]+' '+E[k][1]+' (illustrative)',status:+k,body:prob(+k,E[k][1],E[k][2])});
+const e422=(id,label,name,reason)=>({id,label,status:422,body:prob(422,'Invalid input',label,[{name,reason}])});
+const OPS=[
+{id:'list',group:'Catalog',title:'List extensions',method:'GET',path:'/extensions',status:'todo',use:'Cards for one tab, plus counts for all tabs.',query:[f('kind',KIND,false,'Tab to list.'),f('q','string',false,'Search by name or description; sent on Search, not while typing.')],response:[f('items','ExtensionCard[]',true,'Cards for the tab. Kind-specific fields as in the model below.'),f('counts','{mcp_server, connector, plugin}',true,'Number per kind, for the tab counts. Whether counts follow q is to confirm.')],models:['ExtensionCard'],example:{items:[card],counts:{mcp_server:4,connector:4,plugin:3}},isList:true,
+ extra:[{title:'Connector and plugin card examples',json:[{id:'conn.calendar',kind:'connector',name:'calendar',description:'Reads meetings from the calendar service.',version:'1.0.0',team:'Platform Engineering',level:'base',connector_kind:'oauth'},{id:'plugin.meeting-kit',kind:'plugin',name:'meeting-kit',description:'Summarise meetings and file action items.',version:'0.3.0',team:'Consulting Delivery',level:'base',part_counts:{skills:2,mcp_servers:1,connectors:1}}]}],
+ notes:'Proposed. The /catalog route has an mcp_connector kind but no description, team, level, transport or status, and the Marketplace contract covers skills only. Open to any signed-in user in the tenant.',errors:[err(401)]},
+{id:'detail',group:'Detail page',title:'Read extension detail',method:'GET',path:'/extensions/{id}',status:'todo',use:'Detail page (Overview).',params:[idP],response:[...cardFields,f('owner','string',true,'Owner.'),f('created_at','date-time',true,'Created.'),f('updated_at','date-time',true,'Updated.'),f('used_by_count','integer',true,'Count behind the Used by skills tab.'),f('url','string | null',false,'sse only; https, host must be allowed.'),f('command','string',false,'stdio only; must be on the approved command list.'),f('env_names','string[]',false,'Names filled from the vault; values are never sent or returned.')],example:detail,notes:'Proposed. Returns the card fields plus the detail fields shown. Open to any signed-in user in the tenant.',errors:[err(404),err(401)]},
+{id:'tools',group:'Detail page',title:'List tools of an MCP server',method:'GET',path:'/extensions/{id}/tools',status:'partial',use:'Tools modal and the Tools tab.',params:[idP],response:[f('(array)','McpTool[]',true,'Plain array of tools; not paginated.')],models:['McpTool'],example:[{name:'list_transcripts',description:'List transcripts for a date range.',inputSchema:{type:'object',properties:{from:{type:'string'},to:{type:'string'}}}},{name:'get_transcript',description:'Return the text of one transcript.'}],notes:'Partial: the harness can connect and list tools, but there is no backend route (the old harness admin routes were removed). inputSchema is optional and shown as "input schema" per tool.',errors:[err(404),err(502),err(504),err(401)]},
+{id:'usedby',group:'Detail page',title:'List skills that use an extension',method:'GET',path:'/extensions/{id}/used-by',status:'todo',use:'Used by skills tab, with Open skill.',params:[idP],response:[f('(array)','UsedBySkill[]',true,'Skills that require this item.')],models:['UsedBySkill'],example:[{skill_id:'skill.meeting-notes-summarizer',name:'meeting-notes-summarizer',version:'2.1.0'}],notes:'Proposed. Skill manifests already declare requires.connectors, but no reverse lookup exists.',errors:[err(404),err(401)]},
+{id:'test',group:'Detail page',title:'Test connection (saved item)',method:'POST',path:'/extensions/{id}/test-connection',status:'partial',use:'Test connection on the detail page.',params:[idP],response:[f('ok','boolean',true,'Whether the connection worked.'),f('tool_count','integer | null',true,'Tools found.'),f('latency_ms','integer | null',true,'Round trip time.'),f('error_code','string | null',true,'Catalog code; set when ok is false.')],models:['TestResult'],example:{ok:true,tool_count:6,latency_ms:420,error_code:null},
+ alt:[{id:'failed',label:'200 Connection failed (ok: false)',status:200,body:{ok:false,tool_count:null,latency_ms:null,error_code:'ADAPT-MCP-xxxx'}}],
+ notes:'Partial: the harness can connect, but there is no endpoint; timeout and error shape are to agree. A failed test is still a 200 with ok false. Needs a confirmed permission.',errors:[err(403),err(404),err(502),err(504),err(401)]},
+{id:'test-new',group:'Add to marketplace',title:'Test connection (unsaved MCP server)',method:'POST',path:'/extensions/test-connection',status:'partial',use:'Test an MCP server from the Add form before submitting.',body:[f('transport','stdio | sse',true,'MCP transport.'),f('command','string',false,'stdio only; must be on the approved command list.'),f('url','string | null',false,'sse only; https, host must be allowed.'),f('env_names','string[]',false,'Vault names only; never secret values.')],request:{transport:'sse',url:'https://mcp.example.adobe.com/sse',env_names:[]},response:[f('ok','boolean',true,'Whether the connection worked.'),f('tool_count','integer | null',true,'Tools found.'),f('latency_ms','integer | null',true,'Round trip time.'),f('error_code','string | null',true,'Catalog code; set when ok is false.')],models:['TestResult'],example:{ok:true,tool_count:6,latency_ms:420,error_code:null},
+ alt:[{id:'failed',label:'200 Connection failed (ok: false)',status:200,body:{ok:false,tool_count:null,latency_ms:null,error_code:'ADAPT-MCP-xxxx'}}],
+ notes:'Partial, same gaps as the saved-item test. The sample request body in the proposal shows only transport, url and env_names; command for stdio is listed in the field notes.',errors:[err(403),e422('cmd','422 Command not on the approved list (illustrative)','command','command_not_allowed'),e422('host','422 Host not allowed (illustrative)','url','host_not_allowed'),err(502),err(504),err(401)]},
+{id:'submit',group:'Add to marketplace',title:'Submit a new item for checks',method:'POST',path:'/extensions',status:'todo',use:'Submit an MCP server, connector or plugin; it goes through the same checks and review as a skill.',body:[f('kind',KIND,true,'Which form was filled.'),f('name','string',true,'Unique name.'),f('description','string',true,'Description.'),f('transport','stdio | sse',false,'MCP servers only.'),f('command','string',false,'MCP stdio only; approved commands only.'),f('url','string | null',false,'MCP sse only; https, host must be allowed.'),f('env_names','string[]',false,'MCP only; vault names, values are never sent.'),f('connector_kind','oauth | token | database',false,'Connectors only.'),f('vault_ref','string',false,'Connectors only; name of the vault entry, never the secret.'),f('deployment_targets','string[]',false,'Connectors only; values from the admin list (dev, staging, production).'),f('skills / mcp_servers / connectors','string[]',false,'Plugins only; names of approved items.')],
+ request:{kind:'mcp_server',name:'crm-lookup',description:'Look up CRM accounts.',transport:'stdio',command:'npx my-server-mcp',url:null,env_names:['CRM_API_KEY']},
+ variants:[{label:'MCP server',body:{kind:'mcp_server',name:'crm-lookup',description:'Look up CRM accounts.',transport:'stdio',command:'npx my-server-mcp',url:null,env_names:['CRM_API_KEY']}},{label:'Connector',body:{kind:'connector',name:'crm',description:'Looks up accounts and contacts.',connector_kind:'oauth',vault_ref:'vault/connectors/crm',deployment_targets:['dev','staging']}},{label:'Plugin',body:{kind:'plugin',name:'meeting-kit',description:'Summarise meetings and file action items.',skills:['meeting-notes-summarizer'],mcp_servers:['transcript-store'],connectors:['calendar']}}],
+ code:201,response:[f('id','string',true,'Submission identifier.'),f('kind',KIND,true,'Kind submitted.'),f('status','string',true,'Same states as a skill draft, for example draft.')],example:{id:'sub_01J9Z3',kind:'mcp_server',status:'draft'},
+ notes:'Proposed. Submit, checks and review exist for skills only today, and there is no plugin model. Secret values must never be typed in, stored in the submission, returned or logged. Follows the skill submit permission.',
+ errors:[e422('field','422 Invalid field (illustrative)','name','invalid'),e422('cmd','422 Command not approved (illustrative)','command','command_not_allowed'),e422('host','422 Host not allowed (illustrative)','url','host_not_allowed'),e422('item','422 Plugin item not approved (illustrative)','skills','item_not_approved'),{id:'taken',label:'409 Name already taken (illustrative)',status:409,body:prob(409,'Conflict','Name already taken.',[{name:'name',reason:'taken'}])},err(403),err(401)]},
+{id:'attach',group:'Session attach (existing harness)',title:'Use in my session (attach)',method:'POST',path:'/api/v1/harness/sessions/{id}/connectors',abs:true,status:'ready',use:'Attach the item to the current playground session.',params:[sessP],response:[f('connector_ids','string[]',true,'Connectors attached to the session.')],example:{connector_ids:['conn.calendar']},notes:'Existing route. The proposal does not give the request body. Attaching an MCP server works if MCP servers are stored as connectors of kind mcp. Needs a confirmed permission.',errors:[err(403),err(401)]},
+{id:'attached',group:'Session attach (existing harness)',title:'Read attached connectors',method:'GET',path:'/api/v1/harness/sessions/{id}/connectors',abs:true,status:'ready',use:'Show the Attached state and banner.',params:[sessP],response:[f('connector_ids','string[]',true,'Connectors attached to the session.')],example:{connector_ids:['conn.calendar']},notes:'Existing route. The same path also supports DELETE to detach.',errors:[err(401)]}
+];
+const GAPS=[
+ ['ready','Ready','List and toggle connectors','GET, PATCH /api/v1/harness/connectors','Catalog (connectors)'],
+ ['ready','Ready','Attach a connector to a session','GET, POST, DELETE /api/v1/harness/sessions/{id}/connectors','Use in my session'],
+ ['ready','Ready','Approved skills to bundle','GET /api/v1/marketplace/catalog/skills','Plugin form'],
+ ['ready','Ready','Deployment targets list','Marketplace admin lists (deployment_target)','Connector form'],
+ ['partial','Partial','MCP servers, their tools and status','Harness can connect and list tools; no backend route (the old harness admin routes were removed).','Catalog, modal, detail'],
+ ['partial','Partial','Test connection','Harness can connect; no endpoint; timeout and error shape to agree.','Detail, MCP form'],
+ ['confirm','Confirm','Catalog cards for the three kinds','/catalog has an mcp_connector kind but no description, team, level, transport or status; the Marketplace contract covers skills only.','Catalog, detail'],
+ ['confirm','Confirm','Attach an MCP server to a session','Works if MCP servers are stored as connectors of kind mcp.','Use in my session'],
+ ['confirm','Confirm','Current playground session','The page needs to know which session to attach to.','Use in my session'],
+ ['todo','To develop','Used by skills','Skill manifests already declare requires.connectors; no reverse lookup.','Detail (Used by tab)'],
+ ['todo','To develop','Submit, checks and review for these kinds','Drafts, checks and review exist for skills only.','Add to marketplace'],
+ ['todo','To develop','Plugin kind and bundle manifest','No plugin model in the repo.','Catalog (plugins), plugin form'],
+ ['todo','To develop','Approved command and host lists','Not an admin list; hosts only via HARNESS_CONNECTOR_ALLOWED_HOSTS.','MCP form'],
+ ['design','Design','Secret handling','Vault reference only; values never in the UI, the submission or logs.','MCP and connector forms']
+];
+const DECISION={ready:'Reuse as is.',partial:'Exists with gaps; mock behind the API client until agreed.',confirm:'Needs an answer from the backend team before integration.',todo:'Not found in the repo; mock behind the API client.',design:'Rule to agree; enforce in the forms and the client.'};
+const BADGE={ready:'available',partial:'proposed',confirm:'confirm',todo:'gap',design:'grey'};
+const LABEL={ready:'Ready',partial:'Partial',todo:'To develop'};
+const DEMO={id:'mcp.transcript-store'};
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function pretty(v){return JSON.stringify(v,null,2);}
+function fields(rows){return rows&&rows.length?'<div class="tbl"><table class="fields"><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.name)+(r.required?' <b class="required">*</b>':'')+'</td><td>'+esc(r.type)+'</td><td>'+esc(r.description||'')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="small muted">None.</p>';}
+function schema(s){return fields(Object.entries(s).map(([name,type])=>({name,type,description:'Serialized response field.'})));}
+const full=o=>o.abs?o.path:PREFIX+o.path;
+const resolvedPath=o=>full(o).replace('{id}',DEMO.id);
+const badge=o=>'<span class="badge '+BADGE[o.status]+'">'+LABEL[o.status]+'</span>';
+const slug=o=>'op-'+o.id;
+const okStatus=o=>o.code||200;
+function render(){
+  const ready=OPS.filter(o=>o.status==='ready').length;
+  document.getElementById('stats').innerHTML=[[4,'Screens (plus 1 modal)'],[ready,'Existing routes (session attach)'],[OPS.length-ready,'Proposed or partial mock routes'],[0,'Network calls / backend changes']].map(([n,t])=>'<div class="stat"><b>'+n+'</b><span>'+esc(t)+'</span></div>').join('');
+  document.getElementById('index').innerHTML=OPS.map(o=>'<tr><td>'+esc(o.group)+'<br>'+esc(o.title)+'</td><td><a href="#'+slug(o)+'"><span class="method '+o.method+'">'+o.method+'</span> <code>'+esc(o.path)+'</code></a></td><td>'+badge(o)+'</td></tr>').join('');
+  const groups=[...new Set(OPS.map(o=>o.group))];
+  document.getElementById('opnav').innerHTML=groups.map(g=>'<h3>'+esc(g)+'</h3>'+OPS.filter(o=>o.group===g).map(o=>'<a href="#'+slug(o)+'">'+esc(o.title)+'</a>').join('')).join('');
+  document.getElementById('ops').innerHTML=groups.map(g=>'<h3>'+esc(g)+'</h3>'+OPS.filter(o=>o.group===g).map((o,i)=>{
+    const st=okStatus(o), num=OPS.indexOf(o)+1;
+    const scen=[{id:'success',label:'Success fixture ('+st+')'},...(o.alt||[]).map(a=>({id:a.id,label:a.label})),...(o.isList?[{id:'empty',label:'Empty list'}]:[]),...o.errors.map(e=>({id:e.id,label:e.label}))];
+    return '<details class="op" id="'+slug(o)+'"><summary><span class="method '+o.method+'">'+o.method+'</span><span class="path">'+esc(o.path)+'</span><span class="muted small">#'+num+' '+esc(o.title)+'</span>'+badge(o)+'</summary><div class="body"><p>'+esc(o.use)+'</p><div class="note '+(o.status==='ready'?'':'warn')+'">'+esc(o.notes)+'</div>'
+    +'<p class="small"><b>Full path:</b> <code>'+esc(full(o))+'</code></p>'
+    +'<div class="grid2"><div><h3>Request schema</h3><b class="small">Path / headers</b>'+fields(o.params)+'<b class="small">Query</b>'+fields(o.query)+'<b class="small">JSON body</b>'+fields(o.body)+(o.request?'<pre>'+esc(pretty(o.request))+'</pre>':'<p class="small muted">No request body.</p>')+'</div><div><h3>Response schema - '+st+'</h3>'+fields(o.response)+(o.models||[]).map(n=>'<details><summary>'+esc(n)+'</summary>'+schema(S[n])+'</details>').join('')+'<h3>Success fixture</h3><pre>'+esc(pretty(o.example))+'</pre>'
+    +(o.alt||[]).map(a=>'<details><summary>'+esc(a.label)+'</summary><pre>'+esc(pretty(a.body))+'</pre></details>').join('')+(o.extra||[]).map(x=>'<details><summary>'+esc(x.title)+'</summary><pre>'+esc(pretty(x.json))+'</pre></details>').join('')+'</div></div>'
+    +'<div class="try" data-op="'+o.id+'"><h3>Try it - local mock only</h3><code>'+o.method+' '+esc(resolvedPath(o))+'</code>'
+    +(o.query?'<label for="q-'+o.id+'">Query string (illustrative; not executed)</label><input id="q-'+o.id+'" data-query value="'+esc(o.id==='list'?'kind=mcp_server&q=':'')+'">':'')
+    +(o.variants?'<label for="v-'+o.id+'">Request variant</label><select id="v-'+o.id+'" data-variant>'+o.variants.map((v,k)=>'<option value="'+k+'">'+esc(v.label)+'</option>').join('')+'</select>':'')
+    +(o.request?'<label for="b-'+o.id+'">JSON body (syntax checked only)</label><textarea id="b-'+o.id+'" data-body>'+esc(pretty(o.request))+'</textarea>':'')
+    +'<label for="s-'+o.id+'">Mock scenario</label><select id="s-'+o.id+'" data-scenario>'+scen.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.label)+'</option>').join('')+'</select><p class="small muted">Scenarios are UI fixtures; no state persists between calls.</p><button class="primary" data-run>Run mock</button><pre data-output role="status" aria-live="polite" hidden></pre></div></div></details>';
+  }).join('')).join('');
+  document.getElementById('gaprows').innerHTML=GAPS.map(([k,l,a,e,u])=>'<tr><td><span class="badge '+BADGE[k]+'">'+l+'</span> <b>'+esc(a)+'</b></td><td>'+esc(e)+'</td><td>Used by: '+esc(u)+'. '+esc(DECISION[k])+'</td></tr>').join('');
+}
+function mockResult(o,sc){
+  if(sc==='success')return {status:okStatus(o),body:o.example};
+  if(sc==='empty'&&o.isList)return {status:200,body:{items:[],counts:{mcp_server:0,connector:0,plugin:0}}};
+  const a=(o.alt||[]).find(x=>x.id===sc);if(a)return {status:a.status,body:a.body};
+  const e=o.errors.find(x=>x.id===sc);if(!e)throw new Error('Unsupported mock scenario.');
+  return {status:e.status,body:e.body,note:'Illustrative problem response; production error code intentionally omitted.'};
+}
+render();
+document.addEventListener('change',e=>{const v=e.target.closest('[data-variant]');if(!v)return;const panel=v.closest('[data-op]'),o=OPS.find(x=>x.id===panel.dataset.op);panel.querySelector('[data-body]').value=pretty(o.variants[+v.value].body);});
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href^="#op-"]');
+  if(link){const target=document.getElementById(link.getAttribute('href').slice(1));if(target)target.open=true;}
+  const btn=e.target.closest('[data-run]');if(!btn)return;
+  const panel=btn.closest('[data-op]'),o=OPS.find(x=>x.id===panel.dataset.op),out=panel.querySelector('[data-output]');
+  out.hidden=false;
+  try{
+    const body=panel.querySelector('[data-body]');if(body)JSON.parse(body.value);
+    const result=mockResult(o,panel.querySelector('[data-scenario]').value);
+    out.textContent='MOCK ONLY - '+result.status+'\n'+pretty(result.body)+(result.note?'\n'+result.note:'')+'\nNo request sent. No state changed.';
+  }catch(error){out.textContent='Local mock input error: '+error.message;}
+});
+document.getElementById('expand').addEventListener('click',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+document.getElementById('collapse').addEventListener('click',()=>document.querySelectorAll('details').forEach(d=>d.open=false));
+document.getElementById('print').addEventListener('click',()=>{document.querySelectorAll('details').forEach(d=>d.open=true);window.print();});
+const initialTarget=document.getElementById(location.hash.slice(1));if(initialTarget&&initialTarget.tagName==='DETAILS')initialTarget.open=true;
+</script>
 </body>
 </html>
